@@ -1,0 +1,10 @@
+07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3  .models/all-MiniLM-L6-v2/vocab.txt
+07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3  .models/distilbert-base-uncased/vocab.txt
+953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41  .models/all-MiniLM-L6-v2/config.json
+be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037  .models/all-MiniLM-L6-v2/tokenizer.json
+acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b  .models/all-MiniLM-L6-v2/tokenizer_config.json
+69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83  .models/distilbert-base-uncased/config.json
+ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98  .models/distilbert-base-uncased/tokenizer.json
+a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10  .models/distilbert-base-uncased/tokenizer_config.json
+53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db  .models/all-MiniLM-L6-v2/model.safetensors
+5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063  .models/distilbert-base-uncased/model.safetensors

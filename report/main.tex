@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.93in,a4paper]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{12344B}
+\definecolor{sea}{HTML}{056B61}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={How much do two typos cost? Intent classification on BANKING77},pdfauthor={Egor Lukavenko}}
+\urlstyle{same}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter\let\rawinput\@@input\makeatother
+\begin{document}
+\begin{center}
+{\small\color{sea}\bfseries ODS NLP COURSE \quad / \quad AUTUMN 2026}\\[10pt]
+{\LARGE\color{ink}\bfseries How much do two typos cost?}\\[5pt]
+{\Large Intent classification on BANKING77}\\[9pt]
+Egor Lukavenko \quad $\cdot$ \quad December 2026
+\end{center}
+\begin{abstract}
+A word-based classifier correctly routes 88.83\% of the original BANKING77 queries, but only 71.23\% after two simulated typing errors. We test which parts of this loss can be recovered by character features, data augmentation and a vocabulary built from the training set. Applying a simple spelling repair to an augmented sparse classifier raises accuracy on the two-edit test from 86.18\% to 90.45\%. The gain disappears when the errors follow an unfamiliar pattern. Combining repaired sparse and neural predictions yields 94.12\% on original requests and 93.29\% with two edits. \textbf{Code and predictions} \url{https://github.com/CO0LGIRL/banking77-typos}.
+\end{abstract}
+\section{Introduction}
+A customer who writes \emph{areas card is accpeted} may be asking where a card works. A classifier that misses the spelling of \emph{accepted} has little evidence left beyond \emph{card}, a word many intents share. This example comes from the original test set, before we add any errors.
+
+Our question is how much robustness comes from retaining word fragments, seeing corrupted examples in training or explicitly reversing likely edits. We use the same underlying requests for every comparison. A second experiment changes the error mechanism to check how far the result transfers.
+\subsection{Team}
+Egor Lukavenko is the sole project author. The work covers dataset preparation, experiment design, implementation, evaluation and writing. OpenAI Codex assisted with these tasks, including code execution and an exploratory review of generated examples.
+\section{Related Work}
+Casanueva et al.~\cite{banking} introduced BANKING77 and compared sentence encoders with fine-tuned classifiers. Their full-data experiment reports 87.19\% accuracy for a fixed BERT encoder, 93.01\% for ConveRT and 93.66\% for fine-tuned BERT. These results describe the original test set. Our training partition is smaller and we evaluate paired corruptions as well.
+
+Pruthi et al.~\cite{pruthi} trained a word recognizer to undo character attacks. An adversarial change reduced their sentiment classifier's accuracy from 90.3\% to 45.8\%, and their defense recovered 75.0\%. Our edits are random, and our repair step uses word counts instead of a learned recognizer.
+\newpage
+In a working draft on BANKING77, Mittal~\cite{mittal} reports a decline from 81.9\% to 51.2\% under two adjacent swaps. Our primary condition mixes five operations, so its accuracy cannot be compared directly to that number. Ying and Thomas~\cite{labels} flagged over 1,400 possible annotation errors in the training data. We keep the original intent labels and treat uncertain readings as a limitation.
+
+\section{Model Description}
+\textbf{Two complementary views.} The sparse branch concatenates word unigrams and bigrams with character 3--5-grams extracted inside whitespace-delimited tokens, including edge padding. A word feature can encode a phrase such as \emph{cash withdrawal}. Character features survive when only part of \emph{withdrawal} changes. Each block uses sublinear term frequency, smoothed inverse document frequency and unit Euclidean norm. We keep character features found in at least two training documents. We normalize the concatenated vector again and fit 77 one-vs-rest linear SVMs.
+
+\textbf{Augmentation.} We freeze the vocabulary and IDF on the original training texts. Each training request contributes an original and a two-edit copy with the same intent. We give each copy weight $1/2$ to keep the total penalty per request fixed. Thus a change in the SVM loss scale cannot explain the augmentation gain.
+
+\textbf{Lexicon repair.} We extract 2,217 distinct lowercase letter sequences from the training texts. For words of at least three letters seen twice or more, we index possible misspellings from one deletion, one transposition, one repeated letter or one horizontal keyboard substitution. This gives 38,837 unknown spellings. If several source words produce a spelling, we choose the most frequent source, breaking ties alphabetically.
+
+At inference, we first merge adjacent pieces when their concatenation occurs in training and at least one piece is unknown. We then replace indexed misspellings and leave known words intact. This makes the repair conservative when an error creates a real word. For example, \emph{lost} can become \emph{lot}. The index has no access to the intended word or the edit log.
+
+\textbf{Score fusion.} The neural branch averages the unmasked token vectors of the frozen all-MiniLM-L6-v2 encoder~\cite{mini}, normalizes the resulting 384-dimensional representation and fits multinomial logistic regression. For each query, we standardize each branch's 77 scores to zero mean and unit standard deviation, with a floor of $10^{-8}$ on the denominator. The predicted class is
+\[
+  \hat y=\arg\max_k \big[(1-\lambda)z_{k,\mathrm{SVM}}+\lambda z_{k,\mathrm{MiniLM}}\big].
+\]
+Both branches see the same repaired text. We also score the original input with the same weights to isolate the effect of repair.
+\newpage
+\section{Dataset}
+We use the \href{https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data}{original PolyAI release}~\cite{banking}. Each English request maps to one of 77 banking intents. We lowercase and collapse whitespace. Seven of the 10,003 training rows match six normalized test texts. We remove those seven rows and keep only the first occurrence of each remaining training text. From the 9,992 remaining rows we set aside a stratified validation split with seed 77. All 3,080 official test rows remain, including a duplicate pair.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+ & Train & Validation & Test\\\midrule
+Queries & 8,992 & 1,000 & 3,080\\
+Queries per intent & 32--168 & 3--19 & 40\\
+Whitespace tokens & 107,222 & 12,192 & 33,734\\
+Distinct whitespace tokens & 3,950 & 1,477 & 2,360\\
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Noise generation.} For each edit we select a distinct word of at least three ASCII letters, choose one of five operations uniformly and sample a position uniformly among eligible positions. We swap unequal adjacent letters, delete a letter, duplicate it, replace it with a horizontal QWERTY neighbor or insert an internal space. Punctuation and digits remain untouched. Every test request supports two edits. We use separate random streams for training, validation and test.
+
+\textbf{Label preservation.} We inherit the intent from the original request. A model-assisted inspection of 40 randomly sampled pairs from the second two-edit draw flagged two doubtful readings. One was \emph{lost} becoming \emph{lot}. In the other, the edit damaged a negation. This is a small diagnostic sample, with no independent human annotation. We retain all examples, including those flagged. Row IDs and judgments are in \texttt{results/audit.csv}.
+
+\section{Experiments}
+\subsection{Metrics}
+For $N$ requests, accuracy is $N^{-1}\sum_i \mathbf{1}[\hat y_i=y_i]$. We also compute
+\[
+  F_{1,\mathrm{macro}}=\frac{1}{77}\sum_{k=1}^{77}
+  \frac{2TP_k}{2TP_k+FP_k+FN_k}.
+\]
+Our primary measure is mean accuracy over three independent two-edit draws. We report the drop from the original in percentage points. For a paired difference we average within each request and bootstrap 3,079 distinct original texts 5,000 times, keeping duplicate rows together. The percentile intervals describe test-sample variability conditional on the fitted models and draws.
+\newpage
+\subsection{Experiment Setup}
+We fit one model per configuration, using seed 77 where applicable. Linear SVMs use squared hinge loss and $C=2$. The MiniLM classifier uses $C=20$. We choose $\lambda$ on a grid from 0 to 1 in steps of 0.1 by averaging validation accuracy on original and two-edit requests. Ties favor the smaller neural weight. The selected value was \textbf{0.8}.
+
+We fine-tune uncased DistilBERT~\cite{distil} on the original training split for five epochs with batches of 32. We use AdamW, peak learning rate $5\cdot10^{-5}$, 10\% linear warmup, linear decay and gradient norm clipping at 1. Epoch five had the highest original validation accuracy (92.1\%). Both encoders use at most 48 tokens. Training ran locally on an Apple Silicon Mac with 16 GB of memory.
+
+\subsection{Baselines}
+We predict the most frequent training intent, fit word-only and character-only SVMs, then compare both feature blocks with and without augmentation. DistilBERT and frozen MiniLM provide neural baselines. All rows use the same test queries. Published numbers in Section 2 provide context only.
+
+\section{Results}
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Original}& One edit &\multicolumn{2}{c}{Two edits}&Drop\\
+Model & Acc. & Macro F1 & Acc. & Acc. & Macro F1 & pp\\
+\midrule
+\rawinput rows.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Test scores in percent. Two-edit columns average three draws. Differences use unrounded scores. Augmentation adds one corrupted copy per training example.}
+
+\textbf{What helps under noise?} Character features alone recover 13.77 points over the word SVM at two edits. Adding corrupted training examples to the joint SVM gains 2.05 points relative to its unaugmented counterpart (95\% interval 1.53 to 2.56). Keeping that classifier fixed and repairing its input gains 4.27 points (3.65 to 4.92). Of 45 original texts changed by the lexicon, only two predictions changed, both from incorrect to correct.
+\newpage
+\begin{center}
+\includegraphics[width=.96\linewidth]{accuracy.pdf}
+\end{center}
+{\small\textbf{Figure 1.} Accuracy as errors accumulate. Each point uses all 3,080 test rows. The last point averages three draws.}
+
+\textbf{Neural and sparse evidence.} With two edits, fusion after repair scores 93.29\%, a gain of 1.76 points over repaired MiniLM (95\% interval 1.20 to 2.35). The same fusion without repair scores 81.29\%. Repair costs 0.10 points on the original queries. This comparison is exploratory because initial test results informed the choice to investigate repair.
+
+\textbf{Where the method breaks.} The dictionary targets the same operations as the generator. To challenge that assumption, we inserted an extra random letter inside each of two words, excluding both adjacent letters. This operation is absent from training and the index. The augmented joint SVM scored 86.49\% before repair and 86.43\% after it. The corresponding character-only scores were 86.88\% and 86.82\%. This exploratory check uses one draw. It explains why results for the five modeled errors should not be extrapolated to arbitrary typing mistakes.
+
+\section{Conclusion}
+Character features preserved useful information when whole-word matches failed. Repairing familiar errors closed most of the remaining gap for the sparse classifier, even with no change to its learned weights. The effect depended on the error channel. Before deploying a corrector, the next test should use independently labeled, naturally misspelled requests and measure how often a correction changes the intended meaning.
+
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{lit}
+\endgroup
+\end{document}

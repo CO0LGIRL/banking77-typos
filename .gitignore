@@ -1,0 +1,16 @@
+.venv/
+.cache/
+.models/
+.scores/
+.tools/
+.pytest_cache/
+__pycache__/
+data/
+.DS_Store
+*.pyc
+*.aux
+*.out
+*.log
+*.blg
+*.bbl
+*.zip
