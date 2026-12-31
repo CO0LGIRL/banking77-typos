@@ -18,14 +18,14 @@ pdftitle={How much do two typos cost? Intent classification on BANKING77},pdfaut
 Egor Lukavenko \quad $\cdot$ \quad December 2026
 \end{center}
 \begin{abstract}
-Two synthetic typing errors reduce SPACE-3 accuracy on BANKING77 from 94.94\% to 81.50\%. A spelling dictionary built from the training set recovers 94.04\%. Combining SPACE-3 with four sentence encoders raises this to 94.48\%. On original requests the hybrid achieves 95.29\% without repair and 95.32\% with repair. The advantage on original text is small and uncertain. On a separate test with an unfamiliar error pattern, the dictionary gives no measurable gain to a sparse classifier. \textbf{Code and predictions} \url{https://github.com/CO0LGIRL/banking77-typos}.
+Two synthetic typing errors reduce SPACE-3 accuracy on BANKING77 from 94.94\% to 81.50\%. A spelling dictionary built from the training set recovers 94.04\%. Combining SPACE-3 with four sentence encoders raises this to 94.48\%. On original requests the hybrid achieves 95.29\% without repair and 95.32\% with repair. We also introduce Banking Typos 385, a synthetic set with new requests and annotated error spans. The hybrid with repair ranks first among 16 configurations at 81.82\%. Its lead over the closest ensemble is uncertain. \textbf{Code and predictions} \url{https://github.com/CO0LGIRL/banking77-typos}.
 \end{abstract}
 \section{Introduction}
 A customer who writes \emph{areas card is accpeted} may be asking where a card works. A classifier that misses the spelling of \emph{accepted} has little evidence left beyond \emph{card}, a word many intents share. This example comes from the original test set, before we add any errors.
 
 Our question is how much robustness comes from retaining word fragments, seeing corrupted examples in training or explicitly reversing likely edits. We use the same underlying requests for every comparison. A second experiment changes the error mechanism to check how far the result transfers.
 \subsection{Team}
-Egor Lukavenko is the sole project author. The work covers dataset preparation, experiment design, implementation, evaluation and writing. OpenAI Codex assisted with these tasks, including code execution and an exploratory review of generated examples.
+Egor Lukavenko is the sole project author. The work covers dataset preparation, experiment design, implementation, evaluation and writing. OpenAI Codex assisted with these tasks, including code execution, writing and labeling the 385 new requests.
 \section{Related Work}
 Casanueva et al.~\cite{banking} introduced BANKING77 and compared sentence encoders with fine-tuned classifiers. Their full-data experiment reports 87.19\% accuracy for a fixed BERT encoder, 93.01\% for ConveRT and 93.66\% for fine-tuned BERT. These results describe the original test set. Our first training partition is smaller and we evaluate paired corruptions as well.
 
@@ -51,7 +51,7 @@ At inference, we first merge adjacent pieces when their concatenation occurs in 
 Both branches see the same repaired text. We also score the original input with the same weights to isolate the effect of repair.
 \newpage
 \section{Dataset}
-We use the \href{https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data}{original PolyAI release}~\cite{banking}. Each English request maps to one of 77 banking intents. We lowercase and collapse whitespace. Seven of the 10,003 training rows match six normalized test texts. We remove those seven rows and keep only the first occurrence of each remaining training text. From the 9,992 remaining rows we set aside a stratified validation split with seed 77. All 3,080 official test rows remain, including a duplicate pair.
+We use the \href{https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data}{original PolyAI release}~\cite{banking}. Each English request maps to one of 77 banking intents. We lowercase and collapse whitespace. Seven of the 10,003 training rows match six normalized test texts. We remove those seven rows and keep only the first occurrence of each remaining training text. From the 9,992 remaining rows we set aside a stratified validation split with seed 77. All 3,080 official test rows remain, including a duplicate pair. Section~\ref{sec:bt} introduces our separate diagnostic set.
 
 \begin{center}
 \begin{tabular}{lrrr}\toprule
@@ -134,13 +134,48 @@ The first experiment used a smaller training split. For a direct comparison with
 \textbf{Error analysis.} On original test row 279, a traveler asks about access to currencies in other countries. SPACE-3 predicts country support. The hybrid identifies currency support, matching the label. On row 308, a request to expedite a card is labeled as a delivery estimate. SPACE-3 matches it, while the hybrid predicts card arrival. The two examples show how easily closely related intents can trade places, even without synthetic errors.
 \newpage
 
+\section{Banking Typos 385}\label{sec:bt}
+Can the same models handle requests written from scratch? We released
+\href{https://github.com/CO0LGIRL/banking77-typos/tree/fb2e9b17a04a6f6023ff5a4231915c1415bb699c/dataset}{385 new pairs and the evaluation plan}
+before running inference. Each of the 77 intents has five fictional requests. The annotations give the intended class, a clean version, a typed version and the changed span in each. For example, in \texttt{bt004} the phrase \emph{weekly cap} becomes \emph{weekly cpa}. The intended question concerns a top-up limit.
+
+\textbf{Construction.} Codex wrote and labeled the requests using the BANKING77 taxonomy. We screened both original splits for overlap and rewrote eight similar requests before freezing the data. No exact matches remain after removing punctuation and spaces and folding case. Each pair has one marked change. Adjacent swaps (106) and deletions (85) are the most common. The writer knew the earlier results. The set measures performance on these scenarios, with no estimate of real typo frequencies.
+
+\textbf{Protocol.} We fixed the hybrid with repair as the primary system and accuracy on typed requests as the primary metric. The models received only the query text. We kept the training data, dictionary, weights and decision rule from the full-data study. We used none of the new pairs for tuning.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Clean & Typed & \multicolumn{3}{c}{Typed with repair}\\
+\cmidrule(l){4-6}
+System & Acc. & Acc. & Correct & Acc. & Macro F1\\
+\midrule
+Word + character SVM & 66.23 & 51.17 & 249 & 64.68 & 62.84\\
+MiniLM & 73.25 & 51.43 & 261 & 67.79 & 67.22\\
+BGE & 78.18 & 58.44 & 278 & 72.21 & 71.51\\
+E5 & 77.40 & 55.32 & 276 & 71.69 & 70.79\\
+MPNet & 80.52 & 63.64 & 288 & 74.81 & 73.39\\
+SPACE-3 & 82.86 & 67.01 & 302 & 78.44 & 77.79\\
+Four encoders & 82.86 & 67.79 & 306 & 79.48 & 78.61\\
+\textbf{Hybrid} & 86.75 & 70.65 & \textbf{315} & \textbf{81.82} & \textbf{81.30}\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Percentages on the same 385 requests. The first two columns omit repair. \href{https://github.com/CO0LGIRL/banking77-typos/tree/main/results/v3}{All predictions and paired comparisons} are available for the 16 configurations.}
+
+\textbf{How certain is the lead?} The hybrid ranked first. Against repaired SPACE-3 it won 18 requests and lost five, a gain of 3.38 points (95\% interval 1.04 to 5.97, adjusted $p=0.021$). Against the closest system, the repaired four-encoder ensemble, it won 23 and lost 14. The 2.34-point gap remains uncertain (interval $-0.78$ to 5.45, adjusted $p=0.188$). We resampled 77 intents 10,000 times, keeping each group of five intact. Intervals are pointwise. We applied Holm's correction to 15 two-sided exact McNemar tests on request pairs.
+
+\textbf{When repair hurts.} The dictionary recovered the exact clean text for 273 requests. For the hybrid, repair fixed 48 classification errors and introduced five. In \texttt{bt299} the customer asks how to \emph{chage} a phone number. The dictionary chose \emph{charge} instead of \emph{change}. A correct prediction of personal detail editing became identity verification.
+\newpage
+
 \section{Conclusion}
 On the same BANKING77 requests, the largest gain for SPACE-3 under familiar edits came from repairing words with the training vocabulary. Adding other classifiers to SPACE-3 helped on a smaller set of requests. The gains were modest on original inputs, where each additional correct prediction is worth about 0.032 percentage points.
  
-Character features preserved useful information when whole-word matches failed. Repairing familiar errors closed most of the remaining gap for the sparse classifier, even with no change to its learned weights. The effect depended on the error channel. Before deploying a corrector, the next test should use independently labeled, naturally misspelled requests and measure how often a correction changes the intended meaning.
+On Banking Typos 385, the hybrid with repair led the tested systems. The strongest comparison we can support is against repaired SPACE-3. Five examples per class leave substantial uncertainty about the ranking of the two best systems. Repairing familiar errors closed most of the remaining gap for the sparse classifier, even with no change to its learned weights. The effect depended on the error channel. Before deploying a corrector, the next test should use independently labeled, naturally misspelled requests and measure how often a correction changes the intended meaning.
 
 \subsection*{Reproducibility}
-The repository includes both experiments, the search grid, the three sensitivity runs and row-level predictions with their original test indices. Running \texttt{python src/check\_benchmark.py} from the repository root verifies the second experiment against the saved scores without downloading neural weights. All models were evaluated locally. Neither study includes an independent human-labeled sample of real customer typos.
+The repository includes the new data, search grid, sensitivity runs and individual predictions. Run \texttt{python src/check\_385.py} for the new set and \texttt{python src/check\_benchmark.py} for the full training split. Both commands check the published results without neural weights. All inference ran locally. The new intent labels reflect the scenarios written by the AI assistant. Independent review of the full set remains open.
 
 \begingroup\small
 \bibliographystyle{plain}

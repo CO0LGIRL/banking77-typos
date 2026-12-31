@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banking Typos 385 · Intent review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:760px;padding:5vh 5vw;background:#f3f6f6;color:#12344b;font:17px/1.5 system-ui}header,footer,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+header{color:#056b61;font-size:.86em;letter-spacing:.06em;font-weight:650}main{background:white;border:1px solid #d5e0df;border-radius:20px;padding:clamp(16px,4vw,36px);margin:18px 0}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.28;margin:10px 0 24px}progress{width:100%;height:10px;accent-color:#056b61;margin-top:18px}button,select,input{font:inherit;color:inherit;padding:10px 12px;border:1px solid #cad6d8;border-radius:8px;background:white}select,input{display:block;width:100%;margin:8px 0 16px}button{cursor:pointer}button:disabled{opacity:.5}#save,#export{background:#056b61;color:white;border:1px solid #056b61}small,p{font-size:.87em;color:#435b6c}#status{font-weight:bold}button:focus,input:focus,select:focus{outline:3px solid #c88522}
+</style>
+<header><span>BANKING TYPOS 385</span><span id="status"></span></header>
+<progress id="done" value="0" max="385"></progress>
+<main><small id="pos">Run python src/review_385.py to generate the offline form.</small>
+<h1 id="text">What does the customer need?</h1>
+<label for="filter">Search the intent names</label><input id="filter" type="search" placeholder="Try transfer, card or fee" autocomplete="off">
+<label for="intent">Choose the closest intent or flag an unclear request</label>
+<select id="intent"></select>
+<nav><button id="prev">Previous</button><button id="next">Skip</button><button id="save">Record and continue</button></nav>
+</main>
+<footer><span id="count"></span><button id="export">Download CSV</button></footer>
+<p>Choose the most specific intent supported by the text. Use “Ambiguous” when several answers fit equally well. Use “Outside taxonomy” when none fits. In BANKING77, get physical card refers to obtaining a PIN. Order physical card refers to ordering the card.</p>
+<p>The form runs offline. Export before closing the page. Unexported decisions disappear on reload. Only recorded decisions are included in the CSV.</p>
+<script>
+const data=/*DATA*/null;
+if(data){
+const [tasks,labels]=data, $=id=>document.getElementById(id), picks=new Map();
+let i=0;
+function choices(){
+ const query=$('filter').value.toLowerCase().trim().replaceAll(' ','_');
+ const select=$('intent');
+ select.replaceChildren(new Option('Select an intent…',''));
+ for(const v of labels.filter(x=>x.toLowerCase().includes(query)))select.add(new Option(v.replaceAll('_',' '),v));
+ select.add(new Option('Ambiguous','AMBIGUOUS'));
+ select.add(new Option('Outside taxonomy','OUTSIDE'));
+ select.value=picks.get(tasks[i][0])||'';
+ $('save').disabled=!select.value;
+}
+function render(){
+ $('filter').value='';
+ $('pos').textContent=tasks[i][0]+'  /  '+tasks.length;
+ $('text').textContent=tasks[i][1];
+ $('done').value=picks.size;
+ $('status').textContent=picks.size+' reviewed';
+ $('count').textContent=(tasks.length-picks.size)+' remaining';
+ $('prev').disabled=i===0;
+ $('export').disabled=!picks.size;
+ choices();
+}
+$('filter').oninput=choices;
+$('intent').onchange=()=>{$('save').disabled=!$('intent').value};
+$('prev').onclick=()=>{i=Math.max(0,i-1);render()};
+$('next').onclick=()=>{i=(i+1)%tasks.length;render()};
+$('save').onclick=()=>{
+ if(!$('intent').value)return;
+ picks.set(tasks[i][0],$('intent').value);
+ if(picks.size<tasks.length)do{i=(i+1)%tasks.length}while(picks.has(tasks[i][0]));
+ render();
+};
+$('export').onclick=()=>{
+ const rows=['id,review_intent',...Array.from(picks,([k,v])=>k+','+v)];
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
+ a.download='intent-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+render();
+}
+</script></html>
