@@ -1,0 +1,386 @@
+id,intent,clean,typed,start,end_clean,end_typed,source_span,typed_span,edit_family
+bt001,pending_transfer,can you check why my outgoing transfer is on hold?,can you check why my outgoing transfer is on holld?,45,49,50,hold,holld,repeat
+bt002,card_about_to_expire,my card expires next month. will a new one come?,my card exipres next month. will a new one come?,8,15,15,expires,exipres,swap
+bt003,top_up_failed,i tried to top up three times without success.,i tried to top up three times without succwss.,38,45,45,success,succwss,substitution
+bt004,top_up_limits,is there a weekly cap on adding funds?,is there a weekly cpa on adding funds?,18,21,21,cap,cpa,swap
+bt005,transfer_not_received_by_recipient,i sent money to a friend. it's missing at their end.,i sent money to a friend. it's missimg at their end.,31,38,38,missing,missimg,substitution
+bt006,transfer_into_account,where is the iban for funding my account?,where is the iba n for funding my account?,13,17,18,iban,iba n,split
+bt007,cash_withdrawal_charge,is taking money out of an atm free?,is taking money out of an atm fre?,30,34,33,free,fre,deletion
+bt008,card_payment_not_recognised,that card transaction at the cinema isn't mine.,that card transaction at the cinema isn't mibe.,42,46,46,mine,mibe,substitution
+bt009,transfer_not_received_by_recipient,i wired rent and the landlord hasn't received it.,i wired rent and the landlord hasn't recieved it.,37,45,45,received,recieved,swap
+bt010,card_payment_wrong_exchange_rate,the rate on my restaurant purchase doesn't match the app.,the rate on my restarant purchase doesn't match the app.,15,25,24,restaurant,restarant,deletion
+bt011,card_payment_fee_charged,is it free to use the debit card in shops?,is it ftee to use the debit card in shops?,6,10,10,free,ftee,substitution
+bt012,pin_blocked,can you reset my locked pin counter?,can you reser my locked pin counter?,8,13,13,reset,reser,substitution
+bt013,declined_card_payment,my card payment at the pharmacy was declined.,my card payment at the pharmacy was dec lined.,36,44,45,declined,dec lined,split
+bt014,card_arrival,the app says delivered but my mailbox is empty.,the app says deliverd but my mailbox is empty.,13,22,21,delivered,deliverd,deletion
+bt015,beneficiary_not_allowed,the app says this beneficiary isn't allowed.,the app says this beneficairy isn't allowed.,18,29,29,beneficiary,beneficairy,swap
+bt016,top_up_by_bank_transfer_charge,is there a commission on bank transfer top ups?,is there a commision on bank transfer top ups?,11,21,20,commission,commision,deletion
+bt017,Refund_not_showing_up,why hasn't the refund arrived from the airline?,why hasn't the refund arrivved from the airline?,22,29,30,arrived,arrivved,repeat
+bt018,request_refund,the shop won't give me my money back. can you help?,the shop won't give me my money bakc. can you help?,32,36,36,back,bakc,swap
+bt019,card_payment_wrong_exchange_rate,i paid by card in euros. why is the dollar amount off?,i paid by card in euros. why is the dollar amont off?,43,49,48,amount,amont,deletion
+bt020,fiat_currency_support,which currencies can sit in my account at once?,which currencies can sit in my accoumt at once?,31,38,38,account,accoumt,substitution
+bt021,receiving_money,can a client send me a payment directly?,can a client send me a pay ment directly?,23,30,31,payment,pay ment,split
+bt022,extra_charge_on_statement,an extra charge appeared on this month's statement.,an extra chagre appeared on this month's statement.,9,15,15,charge,chagre,swap
+bt023,exchange_via_app,walk me through swapping yen in the app.,walk me through swappimg yen in the app.,16,24,24,swapping,swappimg,substitution
+bt024,wrong_exchange_rate_for_cash_withdrawal,why was the conversion so bad on my cash withdrawal?,why was the conversion so bad on my cash withdrwal?,41,51,50,withdrawal,withdrwal,deletion
+bt025,beneficiary_not_allowed,i can't add this charity as an approved recipient.,i can't add this charity as an approved recipint.,40,49,48,recipient,recipint,deletion
+bt026,declined_cash_withdrawal,i got a denied message trying to take out money.,i got a deniied message trying to take out money.,8,14,15,denied,deniied,repeat
+bt027,getting_virtual_card,i want a reusable virtual card for shopping.,i want a reusable virtual card for shop ping.,35,43,44,shopping,shop ping,split
+bt028,wrong_exchange_rate_for_cash_withdrawal,i got yen from a cash machine and the rate looks incorrect.,i got yen from a cash machine and the ratte looks incorrect.,38,42,43,rate,ratte,repeat
+bt029,card_swallowed,a bank machine kept my card after i cancelled.,a bank machine keept my card after i cancelled.,15,19,20,kept,keept,repeat
+bt030,pending_card_payment,the restaurant has been paid but the card entry hasn't cleared.,the restaurant has been paid but the card entry hasn't cleard.,55,62,61,cleared,cleard,deletion
+bt031,fiat_currency_support,is the mexican peso an available currency for a subaccount?,is the mexican peso an available curreny for a subaccount?,33,41,40,currency,curreny,deletion
+bt032,balance_not_updated_after_bank_transfer,a bank transfer into my wallet isn't showing up.,a bank transfer into my wallet isn't shwing up.,37,44,43,showing,shwing,deletion
+bt033,card_arrival,any tracking number for the card you posted monday?,any trakcing number for the card you posted monday?,4,12,12,tracking,trakcing,swap
+bt034,card_arrival,my new card is a week late now.,my new card is a week laet now.,22,26,26,late,laet,swap
+bt035,top_up_limits,what's the minimum amount for a refill?,what's the minim um amount for a refill?,11,18,19,minimum,minim um,split
+bt036,pending_transfer,my bank transfer is stuck on pending.,my bank transfer is stuck on peding.,29,36,35,pending,peding,deletion
+bt037,card_linking,how do i connect the plastic i already own?,how do i conect the plastic i already own?,9,16,15,connect,conect,deletion
+bt038,balance_not_updated_after_cheque_or_cash_deposit,why is the cash i deposited missing from my account?,why is the cash i deposited misssing from my account?,28,35,36,missing,misssing,repeat
+bt039,cancel_transfer,please stop the wire i just sent.,please stpo the wire i just sent.,7,11,11,stop,stpo,swap
+bt040,supported_cards_and_currencies,which cards do you accept for top ups?,which cards do you acept for top ups?,19,25,24,accept,acept,deletion
+bt041,Refund_not_showing_up,the merchant sent my money back but i still can't see the credit.,the merchant sent my money back but i still can't swe the credit.,50,53,53,see,swe,substitution
+bt042,pending_card_payment,the shop transaction is still processing two days later.,the shop transaction is still pro cessing two days later.,30,40,41,processing,pro cessing,split
+bt043,Refund_not_showing_up,a refund was confirmed but my balance hasn't updated.,a refund was confirmed but my balance hasn't updatd.,45,52,51,updated,updatd,deletion
+bt044,card_delivery_estimate,can i pay for express shipping on my first card?,can i pay for expres shipping on my first card?,14,21,20,express,expres,deletion
+bt045,order_physical_card,is there a button to order a card by post?,is there a button to ordrr a card by post?,21,26,26,order,ordrr,substitution
+bt046,lost_or_stolen_card,i lost my debit card at a concert.,i loost my debit card at a concert.,2,6,7,lost,loost,repeat
+bt047,why_verify_identity,why are you asking me for identity papers again?,why are you askign me for identity papers again?,12,18,18,asking,askign,swap
+bt048,extra_charge_on_statement,my statement shows a small surcharge i can't explain.,my statement shows a small surchage i can't explain.,27,36,35,surcharge,surchage,deletion
+bt049,automatic_top_up,does automatic loading work on weekends?,does autpmatic loading work on weekends?,5,14,14,automatic,autpmatic,substitution
+bt050,balance_not_updated_after_cheque_or_cash_deposit,the cheque cleared and my wallet still shows zero.,the cheuqe cleared and my wallet still shows zero.,4,10,10,cheque,cheuqe,swap
+bt051,pending_card_payment,can a card purchase stay unsettled for a week?,can a card purchase stay unsettledd for a week?,25,34,35,unsettled,unsettledd,repeat
+bt052,country_support,i live in canada. is the service available here?,i live in canada. is the service availble here?,33,42,41,available,availble,deletion
+bt053,exchange_via_app,can i convert dollars without leaving this screen?,can i convet dollars without leaving this screen?,6,13,12,convert,convet,deletion
+bt054,order_physical_card,i only have a digital card. how do i get plastic?,i only have a digital card. how do i get plastc?,41,48,47,plastic,plastc,deletion
+bt055,get_disposable_virtual_card,where do i create a throwaway card?,where do i create a throw away card?,20,29,30,throwaway,throw away,split
+bt056,transfer_timing,how long does a payment to another bank normally take?,how long does a payment to another bnak normally take?,35,39,39,bank,bnak,swap
+bt057,card_not_working,three readers can't detect my card at all.,three readers can't detcet my card at all.,20,26,26,detect,detcet,swap
+bt058,failed_transfer,the app throws an error each time i send a wire.,the app throws an eror each time i send a wire.,18,23,22,error,eror,deletion
+bt059,card_acceptance,which shops take this debit card?,which shpos take this debit card?,6,11,11,shops,shpos,swap
+bt060,card_linking,my replacement came today. how do i pair it with this account?,my replacement came today. how do i paor it with this account?,36,40,40,pair,paor,substitution
+bt061,request_refund,how do i request a refund for a damaged order?,how do i requset a refund for a damaged order?,9,16,16,request,requset,swap
+bt062,transfer_not_received_by_recipient,the money left me but never reached my sister.,the money left me but never reahced my sister.,28,35,35,reached,reahced,swap
+bt063,beneficiary_not_allowed,why am i forbidden to transfer to this particular company?,why am i forbiddem to transfer to this particular company?,9,18,18,forbidden,forbiddem,substitution
+bt064,compromised_card,someone has the card number and security code.,someone has the card number and securtiy code.,32,40,40,security,securtiy,swap
+bt065,pending_card_payment,why is there a hold on my hotel card payment?,why is there a hols on my hotel card payment?,15,19,19,hold,hols,substitution
+bt066,activate_my_card,what steps turn my new card active?,what steps turn my new card ac tive?,28,34,35,active,ac tive,split
+bt067,passcode_forgotten,i need to recover my login code.,i need to recover my logiin code.,21,26,27,login,logiin,repeat
+bt068,virtual_card_not_working,my virtual card keeps failing on the streaming site.,my vitrual card keeps failing on the streaming site.,3,10,10,virtual,vitrual,swap
+bt069,transaction_charged_twice,my statement shows a duplicate payment for the same ticket.,my statement shows a duplciate payment for the same ticket.,21,30,30,duplicate,duplciate,swap
+bt070,top_up_failed,why can't i reload my wallet today?,why can't i relod my wallet today?,12,18,17,reload,relod,deletion
+bt071,pending_cash_withdrawal,why does the atm entry say processing when i have the cash?,why does the atm entry say procesing when i have the cash?,27,37,36,processing,procesing,deletion
+bt072,pending_cash_withdrawal,my cash withdrawal is still pending after four days.,my cash withdrawal is still pendign after four days.,28,35,35,pending,pendign,swap
+bt073,unable_to_verify_identity,my id upload got rejected twice.,my id upload got rejec ted twice.,17,25,26,rejected,rejec ted,split
+bt074,verify_my_identity,how do i start identity verification?,how do i start identtiy verification?,15,23,23,identity,identtiy,swap
+bt075,transfer_fee_charged,what's the cost of an outgoing wire?,what's the cost of an outgoing wore?,31,35,35,wire,wore,substitution
+bt076,edit_personal_details,i moved flats. how do i update my address?,i moved flats. how do i updaet my address?,24,30,30,update,updaet,swap
+bt077,declined_card_payment,the shop got a payment decline code when i inserted my card.,the shop got a payment declne code when i inserted my card.,23,30,29,decline,declne,deletion
+bt078,card_payment_wrong_exchange_rate,my card purchase in oslo used yesterday's exchange rate.,my card purchase in oslo used yesterday's exchamge rate.,42,50,50,exchange,exchamge,substitution
+bt079,lost_or_stolen_phone,a pickpocket took my phone with the banking app on it.,a pickpocket took my phoen with the banking app on it.,21,26,26,phone,phoen,swap
+bt080,card_acceptance,can hotels accept this card for deposits?,can hotels acceppt this card for deposits?,11,17,18,accept,acceppt,repeat
+bt081,card_linking,where is the menu for linking an existing card?,where is the menu for lin king an existing card?,22,29,30,linking,lin king,split
+bt082,top_up_reverted,the money i added bounced straight back.,the money i added boun ced straight back.,18,25,26,bounced,boun ced,split
+bt083,extra_charge_on_statement,what is this additional fee on my account summary?,what is this additional feee on my account summary?,24,27,28,fee,feee,repeat
+bt084,supported_cards_and_currencies,what currencies are supported for debit card top ups?,what currnecies are supported for debit card top ups?,5,15,15,currencies,currnecies,swap
+bt085,age_limit,at what age can my son join on his own?,at what aeg can my son join on his own?,8,11,11,age,aeg,swap
+bt086,transfer_not_received_by_recipient,my payee is still waiting for a completed transfer.,my paye is still waiting for a completed transfer.,3,8,7,payee,paye,deletion
+bt087,get_physical_card,how will the pin for the plastic card reach me?,how will the pni for the plastic card reach me?,13,16,16,pin,pni,swap
+bt088,contactless_not_working,why won't my contactless payment go through?,why won't my contatcless payment go through?,13,24,24,contactless,contatcless,swap
+bt089,reverted_card_payment?,why did the money from a card purchase come back automatically?,why did the money from a card purchase come bacl automatically?,44,48,48,back,bacl,substitution
+bt090,age_limit,is there an upper age limit for joining?,is there an upper age lmiit for joining?,22,27,27,limit,lmiit,swap
+bt091,topping_up_by_card,can you guide me through a card top-up?,can you guide me through a card tpo-up?,32,38,38,top-up,tpo-up,swap
+bt092,verify_my_identity,can i verify my identity with a driving licence?,can i verufy my identity with a driving licence?,6,12,12,verify,verufy,substitution
+bt093,transaction_charged_twice,why are there two identical charges for one order?,why are there two identicaly charges for one order?,18,27,28,identical,identicaly,insertion
+bt094,fiat_currency_support,can i hold both euros and swiss francs here?,can i hodl both euros and swiss francs here?,6,10,10,hold,hodl,swap
+bt095,apple_pay_or_google_pay,is google pay supported for balance refills?,is googe pay supported for balance refills?,3,9,8,google,googe,deletion
+bt096,lost_or_stolen_card,somebody grabbed my card and ran.,somebody grabb ed my card and ran.,9,16,17,grabbed,grabb ed,split
+bt097,balance_not_updated_after_cheque_or_cash_deposit,i paid in cash but my balance is unchanged.,i paid in cash but my balance is unchagned.,33,42,42,unchanged,unchagned,swap
+bt098,top_up_by_card_charge,what is the commission for a card refill?,what is the commis sion for a card refill?,12,22,23,commission,commis sion,split
+bt099,lost_or_stolen_card,my card has gone missing from my bag.,my card has gone missng from my bag.,17,24,23,missing,missng,deletion
+bt100,transfer_into_account,which account details do i use to wire money into my wallet?,which account detials do i use to wire money into my wallet?,14,21,21,details,detials,swap
+bt101,compromised_card,my card was cloned but i still have it.,my card was clomed but i still have it.,12,18,18,cloned,clomed,substitution
+bt102,direct_debit_payment_not_recognised,a direct debit i never set up just went out.,a direct deibt i never set up just went out.,9,14,14,debit,deibt,swap
+bt103,top_up_by_cash_or_cheque,where can i top up with cash in person?,where can i top up with csah in person?,24,28,28,cash,csah,swap
+bt104,edit_personal_details,the email in my profile is out of date.,the email in my proflie is out of date.,16,23,23,profile,proflie,swap
+bt105,cancel_transfer,can i cancel a transfer before it leaves?,can i can cel a transfer before it leaves?,6,12,13,cancel,can cel,split
+bt106,change_pin,i know my pin but want to replace it with a new one.,i know my pin but want to replce it with a new one.,26,33,32,replace,replce,deletion
+bt107,automatic_top_up,can the app add money automatically below ten pounds?,can the app add money automaticaly below ten pounds?,22,35,34,automatically,automaticaly,deletion
+bt108,transfer_timing,what is the usual arrival time for an international transfer?,what is the usuaal arrival time for an international transfer?,12,17,18,usual,usuaal,repeat
+bt109,declined_transfer,my transfer request came back denied.,my transfer request came back denjed.,30,36,36,denied,denjed,substitution
+bt110,failed_transfer,i can't get any outgoing transfer to work today.,i can't get any outgoing transfer to worj today.,37,41,41,work,worj,substitution
+bt111,get_physical_card,does my card code come in a separate envelope?,does my card coed come in a separate envelope?,13,17,17,code,coed,swap
+bt112,get_physical_card,will you mail my pin with the card?,will you maill my pin with the card?,9,13,14,mail,maill,repeat
+bt113,transfer_into_account,how do i send money from my other bank into this account?,how do i send money from my other bank into this accoount?,49,56,57,account,accoount,repeat
+bt114,transaction_charged_twice,i only tapped once but the payment was doubled.,i only tapped once but the payment was douled.,39,46,45,doubled,douled,deletion
+bt115,card_about_to_expire,the card is almost out of date. can i renew it?,the card is almost out of datte. can i renew it?,26,30,31,date,datte,repeat
+bt116,age_limit,must i be eighteen for my own card?,must i be eighten for my own card?,10,18,17,eighteen,eighten,deletion
+bt117,pending_top_up,the app put my top up on hold.,the app put my top up on hlod.,25,29,29,hold,hlod,swap
+bt118,get_disposable_virtual_card,can you generate a single use card number for me?,can you generate a singl use card number for me?,19,25,24,single,singl,deletion
+bt119,transaction_charged_twice,the cafe charged my card twice for one coffee.,the cafe charged my card twi ce for one coffee.,25,30,31,twice,twi ce,split
+bt120,automatic_top_up,i want a top up to trigger whenever i run low.,i want a top up to triger whenever i run low.,19,26,25,trigger,triger,deletion
+bt121,exchange_charge,is the first currency exchange each month free?,is the first currency exchange each month fr ee?,42,46,47,free,fr ee,split
+bt122,card_payment_wrong_exchange_rate,the conversion on my hotel card payment looks wrong.,the converison on my hotel card payment looks wrong.,4,14,14,conversion,converison,swap
+bt123,card_acceptance,will my card work at merchants abroad?,will my card work at merchamts abroad?,21,30,30,merchants,merchamts,substitution
+bt124,cash_withdrawal_charge,why do i see a surcharge on my atm visit?,why do i see a surcbarge on my atm visit?,15,24,24,surcharge,surcbarge,substitution
+bt125,compromised_card,i think my card details were copied at a terminal.,i think my card details were copiedd at a terminal.,29,35,36,copied,copiedd,repeat
+bt126,wrong_exchange_rate_for_cash_withdrawal,the exchange rate for the cash i took out differs from the quote.,the ex change rate for the cash i took out differs from the quote.,4,12,13,exchange,ex change,split
+bt127,visa_or_mastercard,what network will be printed on my card?,what netwrok will be printed on my card?,5,12,12,network,netwrok,swap
+bt128,transfer_timing,if i wire on friday when will the money arrive?,if i wire on friday when will the money arrve?,40,46,45,arrive,arrve,deletion
+bt129,edit_personal_details,my surname changed after marriage. can i edit it?,my surmame changed after marriage. can i edit it?,3,10,10,surname,surmame,substitution
+bt130,getting_spare_card,am i allowed to order another card while mine is active?,am i allowed to order anotjer card while mine is active?,22,29,29,another,anotjer,substitution
+bt131,change_pin,i need to update the pin for chip payments.,i need to up date the pin for chip payments.,10,16,17,update,up date,split
+bt132,extra_charge_on_statement,the statement total includes another deduction under the subtotal.,the statement total includes another deducton under the subtotal.,37,46,45,deduction,deducton,deletion
+bt133,passcode_forgotten,how do i get back into the app if i forgot the passcode?,how do i get back into the app if i for got the passcode?,36,42,43,forgot,for got,split
+bt134,top_up_by_card_charge,is there a credit card top up fee?,is there a credit card top up feee?,30,33,34,fee,feee,repeat
+bt135,transfer_fee_charged,how much is your international transfer charge?,how much is your international transfer char ge?,40,46,47,charge,char ge,split
+bt136,verify_top_up,which digits prove the top up card belongs to me?,which dig its prove the top up card belongs to me?,6,12,13,digits,dig its,split
+bt137,declined_cash_withdrawal,every cash machine rejects my withdrawal.,every cash machine rejecrs my withdrawal.,19,26,26,rejects,rejecrs,substitution
+bt138,top_up_failed,every attempt to add money gives an error.,every attempt to add money gives an erorr.,36,41,41,error,erorr,swap
+bt139,exchange_via_app,how do i move funds between currencies in here?,how do i move funds between currnecies in here?,28,38,38,currencies,currnecies,swap
+bt140,verify_top_up,can you explain the top up verification process?,can you explain the top up verificatiom process?,27,39,39,verification,verificatiom,substitution
+bt141,disposable_card_limits,can i make five throwaway cards in one hour?,can i make five throw away cards in one hour?,16,25,26,throwaway,throw away,split
+bt142,transfer_fee_charged,i got charged a fee for sending rent by bank transfer.,i got charged a feee for sending rent by bank transfer.,16,19,20,fee,feee,repeat
+bt143,balance_not_updated_after_cheque_or_cash_deposit,my cheque deposit hasn't appeared in the balance.,my cheque deposit hasn't appeard in the balance.,25,33,32,appeared,appeard,deletion
+bt144,activate_my_card,do i have to activate my new card before using it?,do i have to acitvate my new card before using it?,13,21,21,activate,acitvate,swap
+bt145,card_payment_not_recognised,i never authorised that card purchase at the jeweller.,i never authoriosed that card purchase at the jeweller.,8,18,19,authorised,authoriosed,insertion
+bt146,why_verify_identity,what's the reason for verifying my identity?,what's the reasom for verifying my identity?,11,17,17,reason,reasom,substitution
+bt147,why_verify_identity,why do you require a photo of my id?,why do you reqiure a photo of my id?,11,18,18,require,reqiure,swap
+bt148,getting_virtual_card,can i create an online card without ordering plastic?,can i creat an online card without ordering plastic?,6,12,11,create,creat,deletion
+bt149,exchange_via_app,where in the app can i swap pounds for euros?,where in the appp can i swap pounds for euros?,13,16,17,app,appp,repeat
+bt150,card_payment_fee_charged,the grocery card payment includes a surcharge.,the grocery card payment includes a surharge.,36,45,44,surcharge,surharge,deletion
+bt151,transaction_charged_twice,the same purchase came out of my balance again a minute later.,the same purchase came out of my balance agaim a minute later.,41,46,46,again,agaim,substitution
+bt152,card_payment_fee_charged,how much commission did you take on my card payment?,how much commiss ion did you take on my card payment?,9,19,20,commission,commiss ion,split
+bt153,reverted_card_payment?,the purchase at the florist was reversed overnight.,the purchase at the florist was reverrsed overnight.,32,40,41,reversed,reverrsed,repeat
+bt154,top_up_reverted,why did my refill get returned to my other card?,why did my refill get returmed to my other card?,22,30,30,returned,returmed,substitution
+bt155,direct_debit_payment_not_recognised,there is an unknown direct debit every friday.,there is an unkmown direct debit every friday.,12,19,19,unknown,unkmown,substitution
+bt156,why_verify_identity,is the passport check really necessary?,is the passport check really necesary?,29,38,37,necessary,necesary,deletion
+bt157,activate_my_card,is a chip purchase needed to start using my new card?,is a chip purchase needed to starr using my new card?,29,34,34,start,starr,substitution
+bt158,beneficiary_not_allowed,why is the payee blocked for transfers?,why is the payeee blocked for transfers?,11,16,17,payee,payeee,repeat
+bt159,exchange_rate,do you use the interbank rate for yen?,do you use the interbak rate for yen?,15,24,23,interbank,interbak,deletion
+bt160,direct_debit_payment_not_recognised,i didn't approve this direct debit mandate.,i didn't aprove this direct debit mandate.,9,16,15,approve,aprove,deletion
+bt161,top_up_by_bank_transfer_charge,is adding money by bank transfer free?,is adding money by bank trasnfer free?,24,32,32,transfer,trasnfer,swap
+bt162,get_physical_card,where do i find the pin for my first physical card?,where do i find the piin for my first physical card?,20,23,24,pin,piin,repeat
+bt163,unable_to_verify_identity,i'm unable to complete id verification.,i'm unabke to complete id verification.,4,10,10,unable,unabke,substitution
+bt164,card_delivery_estimate,what's the earliest date a card could reach dublin?,what's the ear liest date a card could reach dublin?,11,19,20,earliest,ear liest,split
+bt165,declined_transfer,my transfer to a supplier was declined by the bank.,my transfer to a supplier was decliend by the bank.,30,38,38,declined,decliend,swap
+bt166,visa_or_mastercard,can i pick mastercard when i apply?,can i pick mastercrad when i apply?,11,21,21,mastercard,mastercrad,swap
+bt167,reverted_card_payment?,the shop got paid but now the card payment says returned.,the shop got paid but now the card payment says re turned.,48,56,57,returned,re turned,split
+bt168,cancel_transfer,how do i undo a payment to another bank?,how do i unfo a payment to another bank?,9,13,13,undo,unfo,substitution
+bt169,reverted_card_payment?,my online card transaction has undone itself.,my online card transaction has undne itself.,31,37,36,undone,undne,deletion
+bt170,declined_cash_withdrawal,the cashpoint says this withdrawal isn't allowed.,the cashpoint says this with drawal isn't allowed.,24,34,35,withdrawal,with drawal,split
+bt171,exchange_charge,is there a weekend currency conversion fee?,is there a weekend currency conversion feee?,39,42,43,fee,feee,repeat
+bt172,card_payment_fee_charged,why is there a fee for paying by card at the bakery?,why is there a feee for paying by card at the bakery?,15,18,19,fee,feee,repeat
+bt173,cash_withdrawal_not_recognised,i was home when this unauthorised atm transaction occurred.,i was home when this un authorised atm transaction occurred.,21,33,34,unauthorised,un authorised,split
+bt174,get_disposable_virtual_card,i need a temporary card that expires after one payment.,i need a temporary card that expiires after one payment.,29,36,37,expires,expiires,repeat
+bt175,cancel_transfer,i need to withdraw my scheduled transfer instruction.,i need to withdaw my scheduled transfer instruction.,10,18,17,withdraw,withdaw,deletion
+bt176,passcode_forgotten,i can't remember the code i use to sign in.,i can't rember the code i use to sign in.,8,16,14,remember,rember,compound
+bt177,topping_up_by_card,show me how to fund the balance with my debit card.,show me how to fudn the balance with my debit card.,15,19,19,fund,fudn,swap
+bt178,top_up_reverted,my top up was reversed after it cleared.,my top up was reveresd after it cleared.,14,22,22,reversed,reveresd,swap
+bt179,transfer_fee_charged,why was a commission taken from my transfer?,why was a commisson taken from my transfer?,10,20,19,commission,commisson,deletion
+bt180,exchange_rate,what rate would i get for swiss francs today?,what raet would i get for swiss francs today?,5,9,9,rate,raet,swap
+bt181,card_payment_not_recognised,i didn't make the card payment shown at noon.,i didn't make the card pay ment shown at noon.,23,30,31,payment,pay ment,split
+bt182,verify_source_of_funds,where do i upload my proof of income for the funds check?,where do i upload my proof of in come for the funds check?,30,36,37,income,in come,split
+bt183,visa_or_mastercard,which card brand are you issuing in ireland?,which card bramd are you issuing in ireland?,11,16,16,brand,bramd,substitution
+bt184,disposable_card_limits,what's the maximum purchase on a disposable card?,what's the maximim purchase on a disposable card?,11,18,18,maximum,maximim,substitution
+bt185,virtual_card_not_working,why can't i pay with my online card number?,why can't i pay with my onlone card number?,24,30,30,online,onlone,substitution
+bt186,cancel_transfer,i used the wrong iban. can i recall the transfer?,i used the wrong iban. can i recal the transfer?,29,35,34,recall,recal,deletion
+bt187,card_acceptance,can i pay with your card on airplanes?,can i pay with your card on airplnes?,28,37,36,airplanes,airplnes,deletion
+bt188,card_not_working,the chip on my card seems broken.,the chip on my card seems brokem.,26,32,32,broken,brokem,substitution
+bt189,exchange_rate,how often does the euro quote refresh?,how often does the euro quuote refresh?,24,29,30,quote,quuote,repeat
+bt190,transfer_timing,do overseas transfers take more than two business days?,do overseas transfers take more than two busi ness days?,41,49,50,business,busi ness,split
+bt191,passcode_forgotten,my login password has slipped my mind.,my login passwoed has slipped my mind.,9,17,17,password,passwoed,substitution
+bt192,lost_or_stolen_phone,i left my smartphone on the bus. can you sign me out?,i left my smart phone on the bus. can you sign me out?,10,20,21,smartphone,smart phone,split
+bt193,direct_debit_payment_not_recognised,i don't recognise the company collecting by direct debit.,i don't recognise the company colecting by direct debit.,30,40,39,collecting,colecting,deletion
+bt194,card_arrival,has my card left the warehouse yet?,has my card lefft the warehouse yet?,12,16,17,left,lefft,repeat
+bt195,pending_top_up,why is the card refill still processing?,why is the card refill still proccessing?,29,39,40,processing,proccessing,repeat
+bt196,passcode_forgotten,i forgot my app passcode after changing phones.,i forgot my app passocde after changing phones.,16,24,24,passcode,passocde,swap
+bt197,declined_card_payment,the supermarket refused my debit card purchase.,the supermarket refuesd my debit card purchase.,16,23,23,refused,refuesd,swap
+bt198,top_up_by_cash_or_cheque,is there a place that takes banknotes for wallet refills?,is there a place that takes bank notes for wallet refills?,28,37,38,banknotes,bank notes,split
+bt199,unable_to_verify_identity,my identity check keeps failing on the last step.,my identity check keeps failng on the last step.,24,31,30,failing,failng,deletion
+bt200,apple_pay_or_google_pay,can i pay from my iphone using apple pay?,can i pay from my iphome using apple pay?,18,24,24,iphone,iphome,substitution
+bt201,Refund_not_showing_up,i'm waiting for a refund the store already processed.,i'm wai ting for a refund the store already processed.,4,11,12,waiting,wai ting,split
+bt202,automatic_top_up,turn off recurring balance refills please.,turn off recuring balance refills please.,9,18,17,recurring,recuring,deletion
+bt203,wrong_amount_of_cash_received,i asked for fifty but the atm only dispensed thirty.,i asked for fifty but the atm only dispnesed thirty.,35,44,44,dispensed,dispnesed,swap
+bt204,terminate_account,i'm switching banks. where do i cancel my account?,i'm switching banks. where do i can cel my account?,32,38,39,cancel,can cel,split
+bt205,declined_card_payment,the cashier says my card purchase was denied.,the cashier says my card purchase was denieed.,38,44,45,denied,denieed,repeat
+bt206,direct_debit_payment_not_recognised,who authorised this direct debit from my account?,who authoris ed this direct debit from my account?,4,14,15,authorised,authoris ed,split
+bt207,lost_or_stolen_phone,my mobile is missing. how do i secure my login?,my mobile is missng. how do i secure my login?,13,20,19,missing,missng,deletion
+bt208,wrong_amount_of_cash_received,i counted the notes and i'm twenty pounds short.,i counted the notes and i'm twenty pounds shor.,42,47,46,short,shor,deletion
+bt209,top_up_by_card_charge,do you charge for loading by card?,do you charge for loadng by card?,18,25,24,loading,loadng,deletion
+bt210,top_up_by_card_charge,i see a surcharge after topping up with my bank card.,i see a surcharhe after topping up with my bank card.,8,17,17,surcharge,surcharhe,substitution
+bt211,terminate_account,how can i terminate my membership here?,how can i termnate my membership here?,10,19,18,terminate,termnate,deletion
+bt212,pending_top_up,my top up says pending all morning.,my top up says pendimg all morning.,15,22,22,pending,pendimg,substitution
+bt213,top_up_by_bank_transfer_charge,why did funding by bank transfer cost me an extra pound?,why did funding by bank transfer cost me an exrta pound?,44,49,49,extra,exrta,swap
+bt214,disposable_card_limits,is there a monthly quota for virtual one time cards?,is there a monthly quoota for virtual one time cards?,19,24,25,quota,quoota,repeat
+bt215,top_up_by_bank_transfer_charge,i got charged for an incoming bank deposit.,i got charged for an incoming bank depost.,35,42,41,deposit,depost,deletion
+bt216,getting_virtual_card,how do i get a virtual card for subscriptions?,how do i get a virutal card for subscriptions?,15,22,22,virtual,virutal,swap
+bt217,top_up_limits,what's the maximum i can top up in one go?,what's the maximun i can top up in one go?,11,18,18,maximum,maximun,substitution
+bt218,lost_or_stolen_card,my wallet and card were stolen on the train.,my wallet and card were stloen on the train.,24,30,30,stolen,stloen,swap
+bt219,balance_not_updated_after_cheque_or_cash_deposit,i deposited a check on monday and nothing has been credited.,i deposited a checl on monday and nothing has been credited.,14,19,19,check,checl,substitution
+bt220,failed_transfer,my bank transfer failed midway through.,my bank transfer fialed midway through.,17,23,23,failed,fialed,swap
+bt221,apple_pay_or_google_pay,does your card work with google pay on android?,does your card work with goggle pay on android?,25,31,31,google,goggle,substitution
+bt222,country_support,is my country supported for signing up?,is my counyry supported for signing up?,6,13,13,country,counyry,substitution
+bt223,unable_to_verify_identity,the app won't accept my passport photo.,the app won't accpet my passport photo.,14,20,20,accept,accpet,swap
+bt224,verify_source_of_funds,what evidence shows where my funds came from?,what evidence shows where my fundss came from?,29,34,35,funds,fundss,repeat
+bt225,cash_withdrawal_charge,how much do you charge at a cashpoint?,how much do you charge at a cashpoitn?,28,37,37,cashpoint,cashpoitn,swap
+bt226,wrong_amount_of_cash_received,only half the cash came out of the machine.,only half the csah came out of the machine.,14,18,18,cash,csah,swap
+bt227,receiving_money,does this account allow incoming wages?,does this account allow incoming wsges?,33,38,38,wages,wsges,substitution
+bt228,declined_transfer,who can explain this rejection of my bank transfer?,who can explain this rejectiion of my bank transfer?,21,30,31,rejection,rejectiion,repeat
+bt229,topping_up_by_card,can you walk me through loading my wallet from a credit card?,can you walk me through loading my wallet from a credt card?,49,55,54,credit,credt,deletion
+bt230,compromised_card,a fake website got my card details. what now?,a fake website got my card detais. what now?,27,34,33,details,detais,deletion
+bt231,card_swallowed,the cashpoint swallowed my card at the station.,the cashpoint swallwoed my card at the station.,14,23,23,swallowed,swallwoed,swap
+bt232,pending_transfer,the wire has shown processing since yesterday.,the wire has shown processign since yesterday.,19,29,29,processing,processign,swap
+bt233,exchange_charge,why was i charged for swapping pounds into euros?,why was i charged for swappimg pounds into euros?,22,30,30,swapping,swappimg,substitution
+bt234,pending_transfer,why is the transfer to my landlord still queued?,why is the transfer to my landlord still quejed?,41,47,47,queued,quejed,substitution
+bt235,declined_card_payment,why did the terminal reject my card payment?,why did the terminal rejevt my card payment?,21,27,27,reject,rejevt,substitution
+bt236,top_up_by_cash_or_cheque,can a cashier deposit coins into my account?,can a cashier depossit coins into my account?,14,21,22,deposit,depossit,repeat
+bt237,atm_support,can i use an atm from a different bank?,can i use an amt from a different bank?,13,16,16,atm,amt,swap
+bt238,getting_virtual_card,where is my digital card in the app?,where is my digotal card in the app?,12,19,19,digital,digotal,substitution
+bt239,unable_to_verify_identity,the selfie screen freezes when i try to verify myself.,the selfie screen freeezes when i try to verify myself.,18,25,26,freezes,freeezes,repeat
+bt240,contactless_not_working,the card works inserted but tapping fails.,the card works inserted but taping fails.,28,35,34,tapping,taping,deletion
+bt241,get_disposable_virtual_card,can i make a virtual card that works just once?,can i make a viryual card that works just once?,13,20,20,virtual,viryual,substitution
+bt242,card_payment_fee_charged,do you charge per card purchase?,do you charge per card purhcase?,23,31,31,purchase,purhcase,swap
+bt243,verify_top_up,my top up needs a security code. where do i look?,my top up needs a security coed. where do i look?,27,31,31,code,coed,swap
+bt244,card_arrival,i ordered a card last month and it still hasn't arrived.,i ordered a card last month and it still hasn't arived.,48,55,54,arrived,arived,deletion
+bt245,failed_transfer,my bank transfer didn't go through and there's no reason shown.,my bank transfer didn't go thr ough and there's no reason shown.,27,34,35,through,thr ough,split
+bt246,terminate_account,please delete my entire banking account.,please deleete my entire banking account.,7,13,14,delete,deleete,repeat
+bt247,request_refund,can i claim my money back for goods that never came?,can i cliam my money back for goods that never came?,6,11,11,claim,cliam,swap
+bt248,country_support,can residents of brazil register for an account?,can residents of brazil regitser for an account?,24,32,32,register,regitser,swap
+bt249,request_refund,please help me dispute a purchase and get reimbursed.,please help me dispure a purchase and get reimbursed.,15,22,22,dispute,dispure,substitution
+bt250,pending_cash_withdrawal,i took cash out last night. it's still marked incomplete.,i took cash out last night. it's still marked incomlpete.,46,56,56,incomplete,incomlpete,swap
+bt251,pin_blocked,three wrong tries and my pin is blocked.,three wrong tries and my pin is blcoked.,32,39,39,blocked,blcoked,swap
+bt252,topping_up_by_card,where do i enter card details to reload my account?,where do i enter card details to reloaad my account?,33,39,40,reload,reloaad,repeat
+bt253,contactless_not_working,i can pay by chip but the tap feature is dead.,i can pay by chip but the tpa feature is dead.,26,29,29,tap,tpa,swap
+bt254,compromised_card,i gave my card information to a scammer.,i gave my card information to a scam mer.,32,39,40,scammer,scam mer,split
+bt255,apple_pay_or_google_pay,my apple pay top up keeps failing.,my apple pay top up keeps failnig.,26,33,33,failing,failnig,swap
+bt256,atm_support,are all airport atms supported?,are all airport atmss supported?,16,20,21,atms,atmss,repeat
+bt257,pending_card_payment,my grocery card payment is pending since tuesday.,my grocery card payment is pendnig since tuesday.,27,34,34,pending,pendnig,swap
+bt258,exchange_via_app,is currency exchange available in the mobile wallet?,is currency exchnage available in the mobile wallet?,12,20,20,exchange,exchnage,swap
+bt259,verify_source_of_funds,would payslips verify the origin of my money?,would payslips verfy the origin of my money?,15,21,20,verify,verfy,deletion
+bt260,exchange_charge,will i pay a fee for exchanging yen in the app?,will i pay a fee for exchnaging yen in the app?,21,31,31,exchanging,exchnaging,swap
+bt261,pending_transfer,my payment to another bank hasn't cleared yet.,my payment to another bank hasn't clea red yet.,34,41,42,cleared,clea red,split
+bt262,card_linking,i need to attach a second bank card in the app.,i need to attatch a second bank card in the app.,10,16,17,attach,attatch,insertion
+bt263,disposable_card_limits,is there a spending limit on single use cards?,is there a spending lmit on single use cards?,20,25,24,limit,lmit,deletion
+bt264,why_verify_identity,why must i prove who i am before sending money?,why must i pro ve who i am before sending money?,11,16,17,prove,pro ve,split
+bt265,card_about_to_expire,what happens when the expiry date is near?,what happens when the expiy date is near?,22,28,27,expiry,expiy,deletion
+bt266,activate_my_card,how can i enable the card i received this morning?,how can i enabble the card i received this morning?,10,16,17,enable,enabble,repeat
+bt267,card_not_working,the card is unusable even with the chip inserted.,the card is unuseable even with the chip inserted.,12,20,21,unusable,unuseable,insertion
+bt268,transfer_not_received_by_recipient,my transfer says complete but the recipient has nothing.,my transfer says complete but the recipent has nothing.,34,43,42,recipient,recipent,deletion
+bt269,get_physical_card,my new card arrived without a number for the keypad.,my new card arrived without a numbrr for the keypad.,30,36,36,number,numbrr,substitution
+bt270,country_support,which countries can open accounts with you?,which countriees can open accounts with you?,6,15,16,countries,countriees,repeat
+bt271,change_pin,can i choose a different pin at an atm?,can i chooose a different pin at an atm?,6,12,13,choose,chooose,repeat
+bt272,getting_spare_card,i'd like a backup card for travelling.,i'd like a bac kup card for travelling.,11,17,18,backup,bac kup,split
+bt273,balance_not_updated_after_bank_transfer,my wire came in but the balance didn't change.,my wire came in but the balacne didn't change.,24,31,31,balance,balacne,swap
+bt274,balance_not_updated_after_bank_transfer,my old bank confirms the transfer but the money is missing here.,my old bank confirms the transfer but the money is misssing here.,51,58,59,missing,misssing,repeat
+bt275,card_swallowed,how do i retrieve a card retained by an atm?,how do i retrieve a card re tained by an atm?,25,33,34,retained,re tained,split
+bt276,age_limit,can my daughter sign up at sixteen?,can my daughter sign up at sixteeen?,27,34,35,sixteen,sixteeen,repeat
+bt277,edit_personal_details,i've spotted a typo in my personal details. can i fix it?,i've spotted a typo in my personal detailss. can i fix it?,35,42,43,details,detailss,repeat
+bt278,wrong_exchange_rate_for_cash_withdrawal,the atm used the wrong euro exchange rate.,the atm used the wrogn euro exchange rate.,17,22,22,wrong,wrogn,swap
+bt279,getting_virtual_card,do you issue cards that only exist on screen?,do you isssue cards that only exist on screen?,7,12,13,issue,isssue,repeat
+bt280,supported_cards_and_currencies,are canadian dollar cards eligible for loading?,are canadian doollar cards eligible for loading?,13,19,20,dollar,doollar,repeat
+bt281,card_linking,can i link my old card to this profile?,can i lnik my old card to this profile?,6,10,10,link,lnik,swap
+bt282,card_swallowed,the atm won't return my card after giving me the cash.,the atm won't retun my card after giving me the cash.,14,20,19,return,retun,deletion
+bt283,wrong_amount_of_cash_received,the atm gave me less than it debited.,the atm gave me lesss than it debited.,16,20,21,less,lesss,repeat
+bt284,top_up_by_cash_or_cheque,could i load my balance with a paper check?,could i load my balance with a paper checl?,37,42,42,check,checl,substitution
+bt285,card_about_to_expire,do you automatically renew expiring cards?,do you automatically renww expiring cards?,21,26,26,renew,renww,substitution
+bt286,transfer_into_account,i want to deposit by bank transfer. what are the steps?,i want to deposot by bank transfer. what are the steps?,10,17,17,deposit,deposot,substitution
+bt287,getting_spare_card,how much for a second card on the same account?,how much for a secnd card on the same account?,15,21,20,second,secnd,deletion
+bt288,cash_withdrawal_charge,why does each cash withdrawal carry a fee?,why does each cash withdrawal carry a feee?,38,41,42,fee,feee,repeat
+bt289,terminate_account,is there a way to shut down my account today?,is there a way to shur down my account today?,18,22,22,shut,shur,substitution
+bt290,receiving_money,can my employer send my salary here every month?,can my employer send my salray here every month?,24,30,30,salary,salray,swap
+bt291,lost_or_stolen_card,i can't find my card since leaving the taxi.,i can't fidn my card since leaving the taxi.,8,12,12,find,fidn,swap
+bt292,change_pin,where can i change my current card pin?,where can i chagne my current card pin?,12,18,18,change,chagne,swap
+bt293,atm_support,does the card work with cashpoints in france?,does the card work with cash points in france?,24,34,35,cashpoints,cash points,split
+bt294,wrong_amount_of_cash_received,the cash machine gave me the wrong sum.,the cash machine gave me the wromg sum.,29,34,34,wrong,wromg,substitution
+bt295,exchange_rate,is the exchange rate locked when i request a quote?,is the exchage rate locked when i request a quote?,7,15,14,exchange,exchage,deletion
+bt296,verify_my_identity,where do i upload my passport for the id check?,where do i upload my passsport for the id check?,21,29,30,passport,passsport,repeat
+bt297,card_payment_wrong_exchange_rate,the shop charged pesos but my card got a terrible rate.,the shop charged pesos but my card got a terrible raet.,50,54,54,rate,raet,swap
+bt298,pending_top_up,i loaded money yesterday. the status hasn't cleared yet.,i loaded money yesterday. the status hasn't clea red yet.,44,51,52,cleared,clea red,split
+bt299,edit_personal_details,where can i change my registered phone number?,where can i chage my registered phone number?,12,18,17,change,chage,deletion
+bt300,top_up_limits,why have i hit my monthly top up allowance?,why have i hit my monthly top up alowance?,33,42,41,allowance,alowance,deletion
+bt301,top_up_failed,the app keeps rejecting my card top up.,the app keeps re jecting my card top up.,14,23,24,rejecting,re jecting,split
+bt302,virtual_card_not_working,my virtual card gets rejected on every website.,my virtual card gets rejeccted on every website.,21,29,30,rejected,rejeccted,repeat
+bt303,failed_transfer,i keep getting a transfer failure message on submit.,i keep getting a transfer failuure message on submit.,26,33,34,failure,failuure,repeat
+bt304,top_up_by_card_charge,why did adding funds with my debit card cost extra?,why did adding funds with my debit card cost extar?,45,50,50,extra,extar,swap
+bt305,pin_blocked,my pin got disabled at checkout.,my pin got dis abled at checkout.,11,19,20,disabled,dis abled,split
+bt306,change_pin,how do i edit the four digits for my card?,how do i edit the four dogits for my card?,23,29,29,digits,dogits,substitution
+bt307,fiat_currency_support,does the wallet support thai baht?,does the wallet suport thai baht?,16,23,22,support,suport,deletion
+bt308,declined_cash_withdrawal,the atm declined my withdrawal despite enough funds.,the atm delcined my withdrawal despite enough funds.,8,16,16,declined,delcined,swap
+bt309,card_delivery_estimate,how many days does standard card delivery usually take?,how many days does standard card delivrey usually take?,33,41,41,delivery,delivrey,swap
+bt310,transfer_fee_charged,are transfers to another bank free on weekdays?,are transfers to another bank fere on weekdays?,30,34,34,free,fere,swap
+bt311,contactless_not_working,the reader ignores the card when i wave it.,the reader ignores the card when i wace it.,35,39,39,wave,wace,substitution
+bt312,visa_or_mastercard,i need a visa instead of a mastercard. is that possible?,i need a vis a instead of a mastercard. is that possible?,9,13,14,visa,vis a,split
+bt313,order_physical_card,what does it cost to get a physical card issued?,what does it cost to get a physical card is sued?,41,47,48,issued,is sued,split
+bt314,Refund_not_showing_up,the seller issued a refund last friday. where is it?,the seller issued a refnud last friday. where is it?,20,26,26,refund,refnud,swap
+bt315,get_disposable_virtual_card,i'd like a disposable card for a trial subscription.,i'd like a disposabel card for a trial subscription.,11,21,21,disposable,disposabel,swap
+bt316,supported_cards_and_currencies,can i fund the wallet with amex?,can i fund the wallet with amxe?,27,31,31,amex,amxe,swap
+bt317,card_delivery_estimate,is overnight postage an option for a new card?,is ovrenight postage an option for a new card?,3,12,12,overnight,ovrenight,swap
+bt318,exchange_rate,who sets your currency rates on sundays?,who sets your currency rares on sundays?,23,28,28,rates,rares,substitution
+bt319,pending_cash_withdrawal,the withdrawal hasn't cleared in the app.,the with drawal hasn't cleared in the app.,4,14,15,withdrawal,with drawal,split
+bt320,reverted_card_payment?,my card payment went through then reverted.,my card payment went through then reveretd.,34,42,42,reverted,reveretd,swap
+bt321,automatic_top_up,where do i set the threshold for auto top ups?,where do i set the threshlod for auto top ups?,19,28,28,threshold,threshlod,swap
+bt322,pending_cash_withdrawal,can you release the hold on yesterday's cash machine transaction?,can you release the hols on yesterday's cash machine transaction?,20,24,24,hold,hols,substitution
+bt323,beneficiary_not_allowed,is this bank on a list of restricted beneficiaries?,is this bank on a list of restric ted beneficiaries?,26,36,37,restricted,restric ted,split
+bt324,verify_top_up,the app asks me to confirm my top up. what do i enter?,the app asks me to confrm my top up. what do i enter?,19,26,25,confirm,confrm,deletion
+bt325,order_physical_card,where can i order my first physical card?,where can i order my first phsyical card?,27,35,35,physical,phsyical,swap
+bt326,top_up_by_bank_transfer_charge,what's the fee to fund my wallet by wire?,what's the feee to fund my wallet by wire?,11,14,15,fee,feee,repeat
+bt327,lost_or_stolen_phone,i've lost the phone i use to access the account.,i've loost the phone i use to access the account.,5,9,10,lost,loost,repeat
+bt328,top_up_reverted,i see a reverted top up on my timeline.,i see a revrted top up on my timeline.,8,16,15,reverted,revrted,deletion
+bt329,activate_my_card,where's the activation screen for the replacement card?,where's the activtion screen for the replacement card?,12,22,21,activation,activtion,deletion
+bt330,balance_not_updated_after_bank_transfer,i can't see the incoming bank transfer in my available funds.,i can't see the in coming bank transfer in my available funds.,16,24,25,incoming,in coming,split
+bt331,virtual_card_not_working,the digital card is unusable for online payments.,the digital card is unusble for online payments.,20,28,27,unusable,unusble,deletion
+bt332,transfer_into_account,how can i transfer money here from my savings account?,how can i tranfer money here from my savings account?,10,18,17,transfer,tranfer,deletion
+bt333,verify_source_of_funds,is a sale contract enough to explain the origin of this deposit?,is a sale contract enough to explain the origim of this deposit?,41,47,47,origin,origim,substitution
+bt334,card_not_working,my card has stopped working everywhere today.,my card has stopped wroking everywhere today.,20,27,27,working,wroking,swap
+bt335,country_support,do you accept residents of new zealand?,do you accept res idents of new zealand?,14,23,24,residents,res idents,split
+bt336,card_payment_not_recognised,there's a shop payment i don't recognise.,there's a shop payment i don't recgonise.,31,40,40,recognise,recgonise,swap
+bt337,pin_blocked,how do i unlock the card pin after too many attempts?,how do i unlok the card pin after too many attempts?,9,15,14,unlock,unlok,deletion
+bt338,card_swallowed,my card is stuck inside a cash machine.,my card is stuvk inside a cash machine.,11,16,16,stuck,stuvk,substitution
+bt339,verify_my_identity,which documents will prove who i am?,which documnts will prove who i am?,6,15,14,documents,documnts,deletion
+bt340,pending_top_up,how long can a top up stay unsettled?,how long can a top up stay unsetled?,27,36,35,unsettled,unsetled,deletion
+bt341,card_not_working,my physical card malfunctions at every terminal.,my physical card malfunctons at every terminal.,17,29,28,malfunctions,malfunctons,deletion
+bt342,receiving_money,can a friend pay me through this service?,can a friend payy me through this service?,13,16,17,pay,payy,repeat
+bt343,apple_pay_or_google_pay,can i use apple pay to fund the wallet?,can i use ap ple pay to fund the wallet?,10,15,16,apple,ap ple,split
+bt344,request_refund,i'd like a refund on the train tickets i bought.,i'd like a refunnd on the train tickets i bought.,11,17,18,refund,refunnd,repeat
+bt345,declined_transfer,the app says the bank refused my transfer.,the app says the bank refus ed my transfer.,22,29,30,refused,refus ed,split
+bt346,atm_support,which cash machines will take this card?,which cash machnies will take this card?,11,19,19,machines,machnies,swap
+bt347,wrong_exchange_rate_for_cash_withdrawal,my foreign atm withdrawal used a strange conversion rate.,my foreign atm withdrawal used a strange conversiom rate.,41,51,51,conversion,conversiom,substitution
+bt348,exchange_charge,can i convert dollars without paying commission?,can i convert dollars without paying commisson?,37,47,46,commission,commisson,deletion
+bt349,top_up_by_cash_or_cheque,can i add money by depositing a cheque?,can i add money by depositing a cheqe?,32,38,37,cheque,cheqe,deletion
+bt350,declined_transfer,why did you reject my outgoing wire?,why did you rejct my outgoing wire?,12,18,17,reject,rejct,deletion
+bt351,receiving_money,will i be able to receive money from my parents abroad?,will i be able to recive money from my parents abroad?,18,25,24,receive,recive,deletion
+bt352,top_up_reverted,the app undid a successful balance load.,the app unddi a successful balance load.,8,13,13,undid,unddi,swap
+bt353,getting_spare_card,can i have an extra card without cancelling my first?,can i have an extrra card without cancelling my first?,14,19,20,extra,extrra,repeat
+bt354,disposable_card_limits,how many disposable cards may i create per day?,how many disposbale cards may i create per day?,9,19,19,disposable,disposbale,swap
+bt355,balance_not_updated_after_bank_transfer,i funded by bank transfer. why hasn't my balance updated?,i funded by bank transfer. why hasn't my balance updared?,49,56,56,updated,updared,substitution
+bt356,card_payment_not_recognised,who's behind this unknown purchase on my debit card?,who's behind this unkown purchase on my debit card?,18,25,24,unknown,unkown,deletion
+bt357,atm_support,where can i find a compatible cashpoint?,where can i find a compatable cashpoint?,19,29,29,compatible,compatable,substitution
+bt358,verify_top_up,how do i verify the card i use to load money?,how do i veriify the card i use to load money?,9,15,16,verify,veriify,repeat
+bt359,contactless_not_working,contactless has stopped working since yesterday.,contactless has stoped working since yesterday.,16,23,22,stopped,stoped,deletion
+bt360,transfer_timing,is a transfer to a local bank instant?,is a transfer to a local bank instamt?,30,37,37,instant,instamt,substitution
+bt361,order_physical_card,please send me a real card to use in stores.,please send me a reeal card to use in stores.,17,21,22,real,reeal,repeat
+bt362,extra_charge_on_statement,i recognise the purchase but there's a separate extra line below it.,i recognise the purchase but there's a separate exrta line below it.,48,53,53,extra,exrta,swap
+bt363,age_limit,do you let minors apply with parental consent?,do you let minprs apply with parental consent?,11,17,17,minors,minprs,substitution
+bt364,fiat_currency_support,can i keep a balance in norwegian kroner?,can i keep a balnace in norwegian kroner?,13,20,20,balance,balnace,swap
+bt365,cash_withdrawal_charge,i paid a commission to withdraw notes today.,i paid a commis sion to withdraw notes today.,9,19,20,commission,commis sion,split
+bt366,topping_up_by_card,how do i use my saved bank card for a refill?,how do i use my saved bank card for a refikl?,38,44,44,refill,refikl,substitution
+bt367,terminate_account,i'd like to close my account permanently.,i'd like to clsoe my account permanently.,12,17,17,close,clsoe,swap
+bt368,declined_cash_withdrawal,why was my request for cash refused?,why was my request for cash refusd?,28,35,34,refused,refusd,deletion
+bt369,verify_my_identity,do i need a selfie to verify myself?,do i need a se lfie to verify myself?,12,18,19,selfie,se lfie,split
+bt370,cash_withdrawal_not_recognised,my statement shows an atm visit i don't recognise.,my statement shows an atm visit i don't recogise.,40,49,48,recognise,recogise,deletion
+bt371,visa_or_mastercard,do you send visa or mastercard by default?,do you send vias or mastercard by default?,12,16,16,visa,vias,swap
+bt372,card_delivery_estimate,could you rush the card before my trip?,could you rish the card before my trip?,10,14,14,rush,rish,substitution
+bt373,cash_withdrawal_not_recognised,that cashpoint debit was not mine. can you investigate?,that cashpoint debit was not mibe. can you investigate?,29,33,33,mine,mibe,substitution
+bt374,virtual_card_not_working,my virtual card has stopped working at checkout.,my virtual card has stopped wor king at checkout.,28,35,36,working,wor king,split
+bt375,supported_cards_and_currencies,can i use a prepaid card to add money?,can i use a prepaid crad to add money?,20,24,24,card,crad,swap
+bt376,card_acceptance,where is the card accepted outside the city?,where is the card accpeted outside the city?,18,26,26,accepted,accpeted,swap
+bt377,pin_blocked,the cash machine says pin tries exceeded.,the cash machine says pin tries exceded.,32,40,39,exceeded,exceded,deletion
+bt378,getting_spare_card,can i keep a spare card at home for emergencies?,can i keep a sapre card at home for emergencies?,13,18,18,spare,sapre,swap
+bt379,verify_source_of_funds,how do i prove the source of a cash gift?,how do i prove the soruce of a cash gift?,19,25,25,source,soruce,swap
+bt380,top_up_failed,my top up failed at the final step.,my top up fialed at the final step.,10,16,16,failed,fialed,swap
+bt381,cash_withdrawal_not_recognised,there's a cash withdrawal i never made.,there's a cash witdhrawal i never made.,15,25,25,withdrawal,witdhrawal,swap
+bt382,card_about_to_expire,i have a week of validity left on my card.,i have a week of vali dity left on my card.,17,25,26,validity,vali dity,split
+bt383,top_up_limits,can i raise my top up limit for today?,can i raise my top up limiit for today?,22,27,28,limit,limiit,repeat
+bt384,cash_withdrawal_not_recognised,who took cash out with my card last night?,who took cassh out with my card last night?,9,13,14,cash,cassh,repeat
+bt385,lost_or_stolen_phone,my handset got stolen at a festival.,my handset got stolem at a festival.,15,21,21,stolen,stolem,substitution
