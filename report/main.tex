@@ -18,7 +18,7 @@ pdftitle={How much do two typos cost? Intent classification on BANKING77},pdfaut
 Egor Lukavenko \quad $\cdot$ \quad December 2026
 \end{center}
 \begin{abstract}
-A word-based classifier correctly routes 88.83\% of the original BANKING77 queries, but only 71.23\% after two simulated typing errors. We test which parts of this loss can be recovered by character features, data augmentation and a vocabulary built from the training set. Applying a simple spelling repair to an augmented sparse classifier raises accuracy on the two-edit test from 86.18\% to 90.45\%. The gain disappears when the errors follow an unfamiliar pattern. Combining repaired sparse and neural predictions yields 94.12\% on original requests and 93.29\% with two edits. \textbf{Code and predictions} \url{https://github.com/CO0LGIRL/banking77-typos}.
+Two synthetic typing errors reduce SPACE-3 accuracy on BANKING77 from 94.94\% to 81.50\%. A spelling dictionary built from the training set recovers 94.04\%. Combining SPACE-3 with four sentence encoders raises this to 94.48\%. On original requests the hybrid achieves 95.29\% without repair and 95.32\% with repair. The advantage on original text is small and uncertain. On a separate test with an unfamiliar error pattern, the dictionary gives no measurable gain to a sparse classifier. \textbf{Code and predictions} \url{https://github.com/CO0LGIRL/banking77-typos}.
 \end{abstract}
 \section{Introduction}
 A customer who writes \emph{areas card is accpeted} may be asking where a card works. A classifier that misses the spelling of \emph{accepted} has little evidence left beyond \emph{card}, a word many intents share. This example comes from the original test set, before we add any errors.
@@ -27,11 +27,13 @@ Our question is how much robustness comes from retaining word fragments, seeing 
 \subsection{Team}
 Egor Lukavenko is the sole project author. The work covers dataset preparation, experiment design, implementation, evaluation and writing. OpenAI Codex assisted with these tasks, including code execution and an exploratory review of generated examples.
 \section{Related Work}
-Casanueva et al.~\cite{banking} introduced BANKING77 and compared sentence encoders with fine-tuned classifiers. Their full-data experiment reports 87.19\% accuracy for a fixed BERT encoder, 93.01\% for ConveRT and 93.66\% for fine-tuned BERT. These results describe the original test set. Our training partition is smaller and we evaluate paired corruptions as well.
+Casanueva et al.~\cite{banking} introduced BANKING77 and compared sentence encoders with fine-tuned classifiers. Their full-data experiment reports 87.19\% accuracy for a fixed BERT encoder, 93.01\% for ConveRT and 93.66\% for fine-tuned BERT. These results describe the original test set. Our first training partition is smaller and we evaluate paired corruptions as well.
 
 Pruthi et al.~\cite{pruthi} trained a word recognizer to undo character attacks. An adversarial change reduced their sentiment classifier's accuracy from 90.3\% to 45.8\%, and their defense recovered 75.0\%. Our edits are random, and our repair step uses word counts instead of a learned recognizer.
 \newpage
 In a working draft on BANKING77, Mittal~\cite{mittal} reports a decline from 81.9\% to 51.2\% under two adjacent swaps. Our primary condition mixes five operations, so its accuracy cannot be compared directly to that number. Ying and Thomas~\cite{labels} flagged over 1,400 possible annotation errors in the training data. We keep the original intent labels and treat uncertain readings as a limitation.
+
+\textbf{Full-data benchmarks.} SPACE-2 uses a tree-structured contrastive objective and reaches 94.77\%~\cite{space2}. SPACE-3 unifies dialog understanding and generation, reporting 94.94\%~\cite{space}. DeepOpen reports 94.12\% for its best run and 94.04\% averaged over three seeds~\cite{deepopen}. We use SPACE-3 as a reproducible reference and later as one component of the hybrid.
 
 \section{Model Description}
 \textbf{Two complementary views.} The sparse branch concatenates word unigrams and bigrams with character 3--5-grams extracted inside whitespace-delimited tokens, including edge padding. A word feature can encode a phrase such as \emph{cash withdrawal}. Character features survive when only part of \emph{withdrawal} changes. Each block uses sublinear term frequency, smoothed inverse document frequency and unit Euclidean norm. We keep character features found in at least two training documents. We normalize the concatenated vector again and fit 77 one-vs-rest linear SVMs.
@@ -71,15 +73,15 @@ For $N$ requests, accuracy is $N^{-1}\sum_i \mathbf{1}[\hat y_i=y_i]$. We also c
   F_{1,\mathrm{macro}}=\frac{1}{77}\sum_{k=1}^{77}
   \frac{2TP_k}{2TP_k+FP_k+FN_k}.
 \]
-Our primary measure is mean accuracy over three independent two-edit draws. We report the drop from the original in percentage points. For a paired difference we average within each request and bootstrap 3,079 distinct original texts 5,000 times, keeping duplicate rows together. The percentile intervals describe test-sample variability conditional on the fitted models and draws.
+For the robustness study, our primary measure is mean accuracy over three independent two-edit draws. We report the drop from the original in percentage points. For a paired difference we average within each request and bootstrap 3,079 distinct original texts 5,000 times, keeping duplicate rows together. The percentile intervals describe test-sample variability conditional on the fitted models and draws.
 \newpage
 \subsection{Experiment Setup}
-We fit one model per configuration, using seed 77 where applicable. Linear SVMs use squared hinge loss and $C=2$. The MiniLM classifier uses $C=20$. We choose $\lambda$ on a grid from 0 to 1 in steps of 0.1 by averaging validation accuracy on original and two-edit requests. Ties favor the smaller neural weight. The selected value was \textbf{0.8}.
+In the first study we fit one model per configuration, using seed 77 where applicable. Linear SVMs use squared hinge loss and $C=2$. The MiniLM classifier uses $C=20$. We choose $\lambda$ on a grid from 0 to 1 in steps of 0.1 by averaging validation accuracy on original and two-edit requests. Ties favor the smaller neural weight. The selected value was \textbf{0.8}.
 
 We fine-tune uncased DistilBERT~\cite{distil} on the original training split for five epochs with batches of 32. We use AdamW, peak learning rate $5\cdot10^{-5}$, 10\% linear warmup, linear decay and gradient norm clipping at 1. Epoch five had the highest original validation accuracy (92.1\%). Both encoders use at most 48 tokens. Training ran locally on an Apple Silicon Mac with 16 GB of memory.
 
 \subsection{Baselines}
-We predict the most frequent training intent, fit word-only and character-only SVMs, then compare both feature blocks with and without augmentation. DistilBERT and frozen MiniLM provide neural baselines. All rows use the same test queries. Published numbers in Section 2 provide context only.
+We predict the most frequent training intent, fit word-only and character-only SVMs, then compare both feature blocks with and without augmentation. DistilBERT and frozen MiniLM provide neural baselines. All rows use the same test queries. We reproduce the full-data reference separately in Section 6.
 
 \section{Results}
 \begin{center}
@@ -107,8 +109,38 @@ Model & Acc. & Macro F1 & Acc. & Acc. & Macro F1 & pp\\
 
 \textbf{Where the method breaks.} The dictionary targets the same operations as the generator. To challenge that assumption, we inserted an extra random letter inside each of two words, excluding both adjacent letters. This operation is absent from training and the index. The augmented joint SVM scored 86.49\% before repair and 86.43\% after it. The corresponding character-only scores were 86.88\% and 86.82\%. This exploratory check uses one draw. It explains why results for the five modeled errors should not be extrapolated to arbitrary typing mistakes.
 
+\subsection{Comparison with SPACE-3}
+The first experiment used a smaller training split. For a direct comparison with the full-data literature, we now return to all 10,003 training rows. We evaluate the same 3,080 test rows in their original order. This follow-up was designed after the first experiment, so it reuses a known benchmark.
+
+\textbf{Reference model.} We downloaded the \href{https://www.modelscope.cn/models/damo/nlp_space_dialog-intent-prediction}{public SPACE-3 checkpoint} and matched its SHA-256 digest. Our PyTorch implementation follows the ModelScope single-turn data reader. It retains the last 50 WordPieces of each query, adds turn delimiters and applies the classifier to the final one of five causal prompt tokens. No label count constraints or calibration on test predictions are used. It matches all six examples in the model card and scores 2,924/3,080 on the original test, reproducing the 94.94\% reported by He et al.~\cite{space}.
+
+\textbf{Independent ensemble.} We freeze \href{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}{MiniLM}, \href{https://huggingface.co/BAAI/bge-base-en-v1.5}{BGE-base-en-v1.5}, \href{https://huggingface.co/intfloat/e5-base-v2}{E5-base-v2} and \href{https://huggingface.co/sentence-transformers/all-mpnet-base-v2}{MPNet}. We use the first token for BGE and masked means elsewhere. E5 receives the query prefix. We subtract the training mean from unit-length vectors and normalize again. Per encoder, a multinomial logistic classifier provides one score vector. A second sums cosine-based votes among the 32 nearest training vectors, with weights $\exp((s-s_{\max})/0.08)$ and a $\log(1+x)$ transform of each class total. We standardize each score vector and average across encoders.
+\newpage
+\textbf{Selection.} Three stratified splits of the 9,992 filtered rows hold out 1,000 requests each (seeds 77, 123 and 2026). We compare $C\in\{5,50\}$, a word-and-character SVM weight in $\{0,.1,.2,.3,.4\}$ and a neighbor weight in $\{0,.2,.4\}$. Logistic scores receive the remaining weight. Three configurations tied at 94.47\% mean validation accuracy. The first in grid order used $C=50$, 80\% logistic scores and 20\% neighbor votes. Its split accuracies were 94.1\%, 94.2\% and 95.1\%.
+
+\textbf{Hybrid.} After refitting this ensemble on the full training set, we combine its standardized scores with those of SPACE-3 in a fixed 2-to-1 ratio. SPACE-3 has already seen the complete training set, so we exclude it from validation. The repair dictionary uses training text only. We test every component on the same three two-edit draws.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{comparison.pdf}
+\end{center}
+{\small\textbf{Figure 2.} Accuracy on the original test and the three two-edit draws. The right column applies the same training-only dictionary before classification.}
+
+\textbf{Paired comparison.} Without repair, the hybrid correctly classifies 2,935 original requests (95.29\%). Relative to SPACE-3, it fixes 28 errors and introduces 17. The 0.36-point difference has a 95\% paired bootstrap interval of $[-0.06,0.78]$ points and an exact two-sided McNemar $p=0.135$. With repair, the hybrid gains two correct predictions and loses one (95.32\% overall). This is a higher observed score, with insufficient evidence of a reliable advantage on original text.
+
+\textbf{Under two edits,} repairing SPACE-3 inputs lifts accuracy from 81.50\% to 94.04\%. The hybrid goes from 84.38\% without repair to 94.48\% accuracy and 94.47\% macro F1. Its gain over repaired SPACE-3 is 0.44 points (95\% interval 0.03 to 0.85). These intervals are conditional on the fitted models and do not adjust for multiple comparisons.
+
+\textbf{Sensitivity.} Replacing the complete training data with the filtered set leaves the standalone ensemble at 2,919 correct original predictions. With SPACE-3 held fixed and the other heads refit on each of the three 8,992-row training subsets, the hybrid scored 95.23\%, 95.36\%, 95.23\% respectively. These runs use the same test set.
+
+\textbf{Error analysis.} On original test row 279, a traveler asks about access to currencies in other countries. SPACE-3 predicts country support. The hybrid identifies currency support, matching the label. On row 308, a request to expedite a card is labeled as a delivery estimate. SPACE-3 matches it, while the hybrid predicts card arrival. The two examples show how easily closely related intents can trade places, even without synthetic errors.
+\newpage
+
 \section{Conclusion}
+On the same BANKING77 requests, the largest gain for SPACE-3 under familiar edits came from repairing words with the training vocabulary. Adding other classifiers to SPACE-3 helped on a smaller set of requests. The gains were modest on original inputs, where each additional correct prediction is worth about 0.032 percentage points.
+ 
 Character features preserved useful information when whole-word matches failed. Repairing familiar errors closed most of the remaining gap for the sparse classifier, even with no change to its learned weights. The effect depended on the error channel. Before deploying a corrector, the next test should use independently labeled, naturally misspelled requests and measure how often a correction changes the intended meaning.
+
+\subsection*{Reproducibility}
+The repository includes both experiments, the search grid, the three sensitivity runs and row-level predictions with their original test indices. Running \texttt{python src/check\_benchmark.py} from the repository root verifies the second experiment against the saved scores without downloading neural weights. All models were evaluated locally. Neither study includes an independent human-labeled sample of real customer typos.
 
 \begingroup\small
 \bibliographystyle{plain}

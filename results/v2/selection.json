@@ -1,0 +1,14 @@
+{
+  "spec": [
+    50,
+    0.0,
+    0.2
+  ],
+  "seeds": [
+    77,
+    123,
+    2026
+  ],
+  "space_fraction": 0.3333333333333333,
+  "rule": "Maximize mean validation accuracy. Break ties in grid order."
+}

@@ -2,9 +2,56 @@
 
 **Egor Lukavenko · ODS NLP course · Autumn 2026**
 
-[Read the paper](report/main.pdf) · [Open the notebook in Colab](https://colab.research.google.com/github/CO0LGIRL/banking77-typos/blob/main/notebooks/Banking77.ipynb) · [All scores](results/metrics.csv) · [Paired comparisons](results/paired.csv)
+[Read the paper](report/main.pdf) · [Open the notebook in Colab](https://colab.research.google.com/github/CO0LGIRL/banking77-typos/blob/main/notebooks/Banking77.ipynb) · [Full-data scores](results/v2/scores.csv) · [First study](results/metrics.csv)
 
-The task is to route an English banking request to one of 77 intents. Two simulated typing errors cost the word SVM 17.60 percentage points of accuracy. Our best system on this stress test combines a linear classifier with a frozen MiniLM encoder. Both read text repaired using the training vocabulary. Its accuracy drops by 0.83 points.
+## Full-data benchmark
+
+The hybrid correctly classified **2,935 of 3,080 original requests (95.29%)**. With the training dictionary enabled it got 2,936 right (95.32%). We reproduced [SPACE-3, Table 3](https://arxiv.org/pdf/2209.06664#page=9) at 2,924 correct (94.94%) using the [public checkpoint](https://www.modelscope.cn/models/damo/nlp_space_dialog-intent-prediction).
+
+![Original and corrupted accuracy with and without repair](report/comparison.png)
+
+The standalone ensemble combines MiniLM, BGE, E5 and MPNet. A 30-configuration search over three stratified validation splits selected 80% logistic scores and 20% nearest-neighbor votes. On the original test it scored **94.77%**. The hybrid combines this ensemble and SPACE-3 in a fixed 2:1 score ratio. SPACE-3 has seen the full training set, so it never participates in the validation search.
+
+- **Original requests.** Without repair, the hybrid corrected 28 SPACE-3 errors and made 17 new ones. The improvement is 0.36 percentage points (paired 95% bootstrap interval −0.06 to +0.78, exact two-sided McNemar p = 0.135). This is a higher observed score. It does not establish a reliable lead over the literature.
+- **Two edits.** Without repair the hybrid averaged 84.38% accuracy. With repair it averaged 94.48% accuracy and 94.47% macro F1 across three draws. SPACE-3 averaged 81.50% without repair and 94.04% with it. The paired hybrid gain over repaired SPACE-3 was 0.44 points (95% interval +0.03 to +0.85).
+- **Training overlap.** The full protocol uses all 10,003 original rows. Removing train/test text matches and duplicate training texts leaves 9,992 rows. The standalone model scored 2,919 correct on the original test in both runs. With SPACE-3 fixed, retraining the other components on three smaller training subsets gave 95.23%, 95.36% and 95.23% on the same original test set. This control does not retrain SPACE-3.
+
+[Scores](results/v2/scores.csv) · [Paired comparisons](results/v2/paired.csv) · [Predictions](results/v2/predictions.csv) · [Validation grid](results/v2/search.csv) · [Training sensitivity](results/v2/stability.csv)
+
+### Reproduce the full-data study
+
+Use Python 3.9–3.12 with curl, run from the project root and allow several GB for model files and intermediate arrays. The reference run used PyTorch 2.6.0 on Apple Silicon. The notebook has a verification path that requires no weights. CPU inference is supported but slower.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/check_benchmark.py  # saved predictions only
+
+# Optional full recomputation
+python -m pip install -r requirements-neural.txt
+python src/download.py
+python -m pytest -q
+python src/weights.py
+python src/fetch_space.py
+python src/embed.py
+python src/selection.py
+python src/space.py
+python src/unrepaired.py
+python src/stability.py
+python src/benchmark.py
+python src/check_benchmark.py
+python src/plot_comparison.py
+tectonic report/main.tex
+```
+
+The independent PyTorch inference code follows the single-turn format in [ModelScope 1.25.0](https://pypi.org/project/modelscope/1.25.0/). It loads the checkpoint with `weights_only=True` after verifying its published digest. The repository excludes weights and raw text. Class IDs use the PolyAI categories file. In the predictions, `clean` is the original test. The next four cases are the original input and three corrupted draws with repair enabled, except for systems ending in `_raw`, which always skip repair. The filtered variant changes the training rows for the classifiers only. The spelling dictionary in the second study is fixed across all systems. Paper prose reflects the reference run. Hardware differences can affect reruns.
+
+## First study with a smaller training split
+
+The remaining sections describe the original study using 8,992 training rows and a 1,000-row holdout. Its results are preserved separately. The first experiment informed the follow-up, so the benchmark is no longer an unseen test of the research process.
+
+The task is to route an English banking request to one of 77 intents. Two simulated typing errors cost the word SVM 17.60 percentage points of accuracy. The best system in the first study combines a linear classifier with a frozen MiniLM encoder. Both read text repaired using the training vocabulary. Its accuracy drops by 0.83 points.
 
 ![Accuracy by number of edits](report/accuracy.png)
 
@@ -21,7 +68,7 @@ The task is to route an English banking request to one of 77 intents. Two simula
 
 Numbers are percentages. The first three columns show accuracy. Two-edit scores average three draws on the same 3,080 test rows. The [full table](results/metrics.csv) includes DistilBERT, the majority baseline, ablations and each edit family.
 
-## What makes the difference?
+### What makes the difference?
 
 The lexicon reverses likely errors before classification. It uses no test labels and never sees which edits were applied. We tune the fusion weight on a separate validation split. At the selected weight, standardized MiniLM logits contribute 80% and standardized sparse margins contribute 20%.
 
@@ -29,7 +76,7 @@ Under the five modeled errors, repair adds 12.00 points to fusion accuracy at tw
 
 The dictionary is specialized. When two random extra letters differ from their neighbors, the augmented sparse model scores 86.49% before repair and 86.43% after it. This [shift test](results/shift.csv) covers the sparse models only. The results do not establish robustness to natural misspellings or a new benchmark record.
 
-## Verify the published scores
+### Verify the first study
 
 Use Python 3.9–3.12 and curl. The reference run used Python 3.9.6 on Apple Silicon, CPU for MiniLM and Metal for DistilBERT. Set up an isolated environment from the repository root.
 
@@ -42,7 +89,7 @@ python src/verify.py
 
 This checks per-row predictions against the aggregate scores without downloading models. In [predictions.csv](results/predictions.csv), index is the zero-based row in the official test CSV and class IDs follow categories.json. Each case uses the same ordering. The two-edit cases are two0, two1 and two2. The case called insert duplicates an existing letter.
 
-## Reproduce the experiments
+### Reproduce the first study
 
 The following commands replace the generated tables and figures in the working copy. Run them in a fresh checkout to keep the published files intact.
 
@@ -77,3 +124,4 @@ The neural runs automatically choose CUDA, Metal or CPU. Scores can vary across 
 Each corruption changes a word by swapping letters, deleting one, doubling one, pressing a horizontal QWERTY neighbor or inserting a space. The second edit uses another word. Separate streams control the splits and draws. [Audit notes](results/audit.csv) capture a model-assisted check of 40 rows sampled from two1 with Python random seed 77. Two damaged phrases looked ambiguous. These flags are diagnostic and do not change labels.
 
 See [the bibliography](report/lit.bib) for the papers and model cards behind this project. OpenAI Codex assisted with implementation, analysis and writing.
+
